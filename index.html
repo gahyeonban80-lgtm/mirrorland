@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>미러랜드 증후군</title>
+<meta name="claude:search" content="An illustrated world guide shaped as a scorched antique storybook bound in thorns, lying on a dark table. Pages curl over on click; parchment index tabs, a top menu and roman numerals jump between world, factions, characters, games and endings. Copper-plate engravings, colour portraits, blank text areas. A cruel fairy tale or gothic game lore site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Gowun+Batang&family=IM+Fell+English&family=Song+Myung&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#1c130d;--bone:#cfc5b2;--old:"IM Fell English","Song Myung",serif;--ko:"Song Myung","Gowun Batang",serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#0c0d10;color:var(--bone);font:15px/1.5 'Gowun Batang',serif;overflow:hidden;word-break:keep-all}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#bg{position:fixed;inset:-2.5%;background:url(art/table.jpg) 50% 50%/cover;transition:transform .6s ease-out}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 80% at 50% 48%,transparent 40%,rgba(5,4,4,.82))}
+#ash{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+/* site chrome */
+header{position:fixed;inset:0 0 auto;height:64px;padding:0 calc(max(22px,2.4vw) + 46px) 0 max(22px,2.4vw);display:flex;align-items:center;justify-content:space-between;gap:20px;z-index:5}
+h1{margin:0;font:400 23px/1 var(--old);letter-spacing:.06em;white-space:nowrap;color:#d9cfbb}
+nav.menu{display:flex;gap:4px}
+nav.menu button{position:relative;background:none;border:0;padding:0 15px;height:64px;font:400 17px/1 var(--ko);cursor:pointer;color:#948a79;transition:color .2s}
+nav.menu button:hover{color:#fff}
+nav.menu button::after{content:"";position:absolute;left:15px;right:15px;bottom:17px;height:1px;background:#8e1f27;transform:scaleX(0);transition:transform .35s}
+nav.menu button[aria-current]{color:#efe6d3}nav.menu button[aria-current]::after{transform:none}
+footer{position:fixed;inset:auto 0 0;height:58px;display:flex;align-items:center;justify-content:center;z-index:5}
+#moons{display:flex;gap:4px}
+#moons button{width:38px;height:44px;padding:0;border:0;background:none;cursor:pointer;font:400 16px/1 var(--old);color:#948a78;transition:color .2s}
+#moons button:hover{color:#d9cfbb}#moons button[aria-current]{color:#efe6d3;text-decoration:underline;text-decoration-color:#8e1f27;text-underline-offset:7px;text-decoration-thickness:1px}
+.arrow{position:fixed;top:50%;width:46px;height:88px;margin-top:-44px;border:0;background:none;cursor:pointer;z-index:4;color:#cfc9ba;opacity:.75;transition:opacity .2s,transform .2s}
+.arrow:hover{opacity:1}.arrow[disabled]{opacity:.16;cursor:default}
+#prev{left:max(6px,1vw)}#next{right:max(6px,1vw)}#next:not([disabled]):hover{transform:translateX(4px)}#prev:not([disabled]):hover{transform:translateX(-4px)}
+:focus-visible{outline:2px solid #f0eadb;outline-offset:2px}
+/* book */
+#scene{position:fixed;left:50%;top:var(--cy);width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);isolation:isolate;animation:rise 1s ease-out}
+@keyframes rise{from{opacity:0;translate:0 26px}}
+.board{position:absolute;top:-3.6%;bottom:-3.9%;width:52%;background:linear-gradient(rgba(10,7,6,.52),rgba(10,7,6,.62)),url(img/leather.jpg) center/150% 110%;box-shadow:0 2.4em 4.5em #000,0 .4em 1em rgba(0,0,0,.8),inset 0 1px 0 rgba(255,235,205,.13),inset 0 0 2.4em rgba(0,0,0,.8)}
+.bl{left:-2.6%;border-radius:.45em 0 0 .45em}.br{right:-2.6%;border-radius:0 .45em .45em 0}
+.spine{position:absolute;left:48.5%;width:3%;top:-3.2%;bottom:-3.5%;background:linear-gradient(90deg,#0a0706,#2a211b 35%,#0a0706 50%,#2a211b 65%,#0a0706)}
+/* the closed book */
+#cover{position:absolute;left:50%;width:52.6%;top:-3.6%;bottom:-3.9%;z-index:2;transform-origin:0 50%;transform-style:preserve-3d;transform:perspective(2600px) rotateY(-180deg);visibility:hidden;opacity:0}
+.shut #cover,.opening #cover{visibility:visible;opacity:1}
+.shut #cover{transform:perspective(2600px) rotateY(0deg)}.opening #cover,.closing #cover{transition:transform 1.5s cubic-bezier(.55,.06,.3,1)}
+.fading #cover{visibility:visible;opacity:0;transition:opacity .35s}
+#cover>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#cover .front-face{padding:0;border:0;background:none;display:block;width:100%;height:100%;cursor:pointer;color:var(--ink)}
+.shut #cover .front-face{box-shadow:0 2.4em 4.5em #000,0 .5em 1.2em rgba(0,0,0,.85)}
+.back-face{transform:rotateY(180deg);background:linear-gradient(rgba(10,7,6,.52),rgba(10,7,6,.62)),url(img/leather.jpg) center/150% 110%}
+.back-face i{position:absolute;inset:3.3% 0 3.6% 5%;background:url(pl/burn-l.webp) center/100% 100%,linear-gradient(270deg,rgba(14,9,6,.86),transparent 14%),url(img/paper2.jpg) center/100% 100%;-webkit-mask:url(img/ml.png) center/100% 100%;mask:url(img/ml.png) center/100% 100%}
+.cv{position:absolute;inset:0;container-type:size;overflow:hidden;border-radius:1px .4em .4em 1px;text-align:center;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(255,226,190,.07) 3.5%,rgba(0,0,0,.25) 7.5%,rgba(0,0,0,.75) 9.2%,transparent 9.3%),linear-gradient(180deg,transparent 46%,rgba(0,0,0,.6) 46.500%,rgba(255,226,190,.16) 48%,rgba(255,226,190,.07) 51%,rgba(0,0,0,.7) 54%,transparent 56%) 0 0/9.2% 20% repeat-y,linear-gradient(rgba(14,9,7,.45),rgba(14,9,7,.45)),url(img/leather.jpg) 0 50%/auto 130%}
+.cv::before{content:"";position:absolute;inset:0 0 0 9.2%;background:url(pl/burn-r.webp) center/100% 100%,linear-gradient(90deg,rgba(20,12,6,.8),rgba(30,18,10,.25) 1.600%,transparent 6%),url(img/paper1.jpg) center/100% 100%;-webkit-mask:url(img/mr.png) center/100% 100%;mask:url(img/mr.png) center/100% 100%}
+.cv::after{content:"";position:absolute;inset:1.600% 2.600% 1.600% 12%;background:url(pl/cvr-frame.png) center/100% 100%;opacity:.9}
+.cv>*{position:absolute;z-index:1;left:12%;right:2.600%;margin:0 auto;display:block}
+.cv b{top:17.500cqw;font:400 4.400cqw/1 var(--old);letter-spacing:.2em;text-indent:.2em}
+.cv strong{top:29cqw;font:400 9cqw/1.08 var(--old);letter-spacing:.03em}.cv strong span{display:block;font-size:10.600cqw}
+.cv i{top:51.500cqw;width:50cqw;aspect-ratio:920/120;background:url(pl/divider.png) center/100% 100%}
+.cv img{top:60cqw;height:67cqw;width:auto;transform:translateX(1.500cqw)}
+#cover,.bramble{will-change:transform}
+#scene,.bramble{transition:translate 1.5s cubic-bezier(.55,.06,.3,1)}
+.shut #scene{translate:-25% 0}.shut.side #scene{translate:0 calc(var(--w)*-.25)}.shut .vl{translate:22.570% 0}
+.shut #wrap,.shut #under,.opening #wrap,.opening #under{clip-path:inset(-20% -20% -20% 50%)}
+.shut .bl,.opening .bl,.shut .spine,.opening .spine{visibility:hidden}
+#tabs{transition:opacity .5s}.shut #tabs,.opening #tabs{opacity:0;visibility:hidden}
+#wrap{isolation:isolate}
+.vl{clip-path:inset(0 50% 0 0)}.vr{clip-path:inset(0 0 0 50%)}
+#openb{display:none;border:0;background:none;cursor:pointer;min-height:44px;padding:0 18px;font:400 17px/1 var(--ko);color:#d9cfbb}#openb:hover{color:#efe6d3}
+.shut #openb{display:block;animation:breathe 3.4s ease-in-out infinite}.shut #moons{display:none}@keyframes breathe{50%{opacity:.68}}
+#list .cover{position:relative;display:block;width:min(100%,calc((100dvh - 92px - 58px - 100px)*.71));aspect-ratio:.71;margin:0 auto;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;box-shadow:0 1.500em 3em #000}
+.bramble{position:absolute;left:-60.7%;top:-19.8%;width:221.5%;height:139.8%;max-width:none;pointer-events:none;z-index:3}
+.sheet{position:absolute;top:0;width:50%;height:100%;background:url(img/paper2.jpg) center/100% 100%;-webkit-mask:var(--mk) center/100% 100%;mask:var(--mk) center/100% 100%;transition:transform .5s}
+.sheet::after{content:"";position:absolute;inset:0;background:rgba(22,14,8,calc(var(--d) + .2))}
+.L{left:0;--mk:url(img/ml.png)}.R{right:0;--mk:url(img/mr.png)}
+#wrap{position:absolute;inset:0;cursor:pointer;touch-action:pan-y}.side #wrap{touch-action:none}
+.page{overflow:hidden;background:#b9a684 center/100% 100%;color:var(--ink)}
+.odd{-webkit-mask:url(img/mr.png) center/100% 100%;mask:url(img/mr.png) center/100% 100%}
+.even{-webkit-mask:url(img/ml.png) center/100% 100%;mask:url(img/ml.png) center/100% 100%}
+.p1{background-image:url(img/paper1.jpg)}.p2{background-image:url(img/paper2.jpg)}.p3{background-image:url(img/paper3.jpg)}
+.in{position:absolute;inset:0;container-type:size}
+.odd .in{left:3.5%}.even .in{right:3.5%}
+.fr::before{content:"";position:absolute;inset:0;background:url(pl/frame.png) center/100% 100%;opacity:.86}
+.odd::before{left:1.6%}.even::before{right:1.6%}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none}
+.odd::after{background:url(pl/burn-r.webp) center/100% 100%,linear-gradient(90deg,rgba(14,9,6,.86),rgba(22,14,9,.42) 4.5%,rgba(30,20,12,.14) 12%,rgba(255,244,220,.06) 22%,transparent 46%)}
+.even::after{background:url(pl/burn-l.webp) center/100% 100%,linear-gradient(270deg,rgba(14,9,6,.86),rgba(22,14,9,.42) 4.5%,rgba(30,20,12,.14) 12%,rgba(255,244,220,.06) 22%,transparent 46%)}
+/* printed on the pages */
+.ph,.plate,.st,.lines,.rule{position:absolute;display:block}
+.up .ph{cursor:zoom-in}
+.zm{--z:clamp(21px,calc(var(--w)*.026),27px);position:absolute;z-index:1;right:6%;bottom:7%;width:var(--z);height:var(--z);padding:0;border:1px solid rgba(226,208,172,.55);border-radius:50%;background:rgba(20,13,9,.78);color:#eadfca;cursor:zoom-in;pointer-events:auto;display:grid;place-items:center;transition:background .2s}
+.zm::before{content:"";position:absolute;inset:-11px}.zm svg{width:60%;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;pointer-events:none}.zm:hover{background:#6a121c}
+.cl .zm{right:auto;left:13%;bottom:8%}.cr .zm{right:13%;bottom:8%}.arch .zm{right:15%;bottom:8.500%}.span .zm{right:9%;bottom:12%}.even .span .zm{display:none}#list .even .span .zm{display:grid}
+.in{pointer-events:none}.in .ph{pointer-events:auto}
+.ph img{pointer-events:none;display:block;width:100%;height:100%;object-fit:cover}
+.eng{aspect-ratio:1.5625}
+.span{top:8%;width:160%}.even .span{left:20%}.odd .span{left:-80%}
+.art{top:0;height:100%;width:72%}.art img{filter:saturate(.9) contrast(1.04)}
+.cl .art{left:0;-webkit-mask:url(pl/ink-l.webp) center/100% 100%;mask:url(pl/ink-l.webp) center/100% 100%}
+.cr .art{right:0;-webkit-mask:url(pl/ink-r.webp) center/100% 100%;mask:url(pl/ink-r.webp) center/100% 100%}
+.arch{aspect-ratio:100/168}.arch img{object-position:50% 4%;padding-top:17%;background:#140d0a;--a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 168'%3E%3Cpath d='M11 157V65Q13 37 50 17Q87 37 89 65V157Z'/%3E%3C/svg%3E");-webkit-mask:var(--a) center/100% 100%;mask:var(--a) center/100% 100%}
+.arch>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ink)}.arch>svg path{stroke-width:1.700}.arch>svg path+path{stroke-width:.6}
+.fac{position:absolute;left:0;right:0;top:26.5%;margin:0;text-align:center;font:400 8.400cqw/1.15 var(--ko)}
+.fac svg{display:block;width:52cqw;margin:1.300cqw auto 1.600cqw}.fac span{display:block;font:700 3.700cqw/1.1 "Cinzel Decorative","IM Fell English",serif;letter-spacing:.03em}
+.lines{background:repeating-linear-gradient(180deg,transparent 0 calc(4.4cqw - 1px),rgba(40,24,12,.24) calc(4.4cqw - 1px) 4.4cqw)}
+.plate{height:13cqw;background:url(pl/rule.png) 50% 100%/100% auto no-repeat}
+.rule{aspect-ratio:900/84;background:url(pl/rule.png) center/100% 100%}
+.st{aspect-ratio:1;background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;pointer-events:none}
+.toch{position:absolute;left:0;right:0;top:11%;margin:0;text-align:center;font:400 8.600cqw/1.1 var(--old);letter-spacing:.1em;text-indent:.1em}
+.toc{position:absolute;left:15%;right:15%;top:26%;display:grid}
+.toc button{pointer-events:auto;display:flex;align-items:baseline;gap:2.200cqw;padding:2.700cqw 1cqw;border:0;background:none;cursor:pointer;color:var(--ink);font:400 5.800cqw/1.2 var(--ko);text-align:left;transition:color .2s}
+.toc button>*{pointer-events:none}.toc i{flex:1;height:.7cqw;background:radial-gradient(circle,currentColor 0 .26cqw,transparent .32cqw) 0 50%/1.900cqw 100% repeat-x;opacity:.65}
+.toc b{font:400 5.400cqw/1 var(--old);min-width:7cqw;text-align:right}
+.toc button:hover{color:#7a1218}
+.seal{position:absolute;left:50%;top:68%;width:31cqw;aspect-ratio:1;transform:translateX(-50%);background:url(pl/wreath.png) center/cover}
+.seal i{position:absolute;inset:24%;background:var(--ink);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.men{position:absolute;inset:8.5% 12% 8%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}
+.men div{display:grid;grid-template-rows:1fr 20%;padding:1.500cqw 3cqw}
+.men i{background:var(--ink);-webkit-mask:var(--m) center bottom/auto 112% no-repeat;mask:var(--m) center bottom/auto 112% no-repeat}
+.men div::after{content:"";margin-top:1.500cqw;border-top:1px solid rgba(40,24,12,.55);background:linear-gradient(rgba(40,24,12,.24),rgba(40,24,12,.24)) 0 4.4cqw/100% 1px no-repeat}
+.ends{position:absolute;inset:9% 14% 9%;display:grid;grid-template-rows:repeat(3,1fr);gap:8cqw}
+.ends div{position:relative;display:grid;grid-template-rows:auto 1fr;justify-items:center}
+.ends div::after{content:"";width:100%;background:repeating-linear-gradient(180deg,transparent 0 calc(4.4cqw - 1px),rgba(40,24,12,.24) calc(4.4cqw - 1px) 4.4cqw)}
+.ends div+div::before{content:"";position:absolute;left:12%;right:12%;top:-7.500cqw;height:6cqw;background:url(pl/rule.png) center/100% auto no-repeat}
+.ends b{font:400 9cqw/1.2 var(--old)}
+/* parchment index tabs */
+#tabs{position:absolute;inset:0;z-index:4;pointer-events:none}#tabs button{pointer-events:auto}
+#tabs button{--o:0px;position:absolute;left:calc(100% + .9%);top:calc(6% + var(--i)*13.600%);width:calc(var(--tw)*.86);height:12.2%;padding:0 0 0 6px;border:0;cursor:pointer;display:grid;place-items:center;font:400 clamp(13px,calc(var(--tw)*.33),19px)/1 var(--ko);writing-mode:vertical-rl;color:#eadfca;transform:translateX(var(--o));transition:transform .25s,filter .25s,color .25s;background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 45%),linear-gradient(270deg,rgba(40,20,8,.6),transparent 30%),url(img/paper3.jpg) center/420%,linear-gradient(var(--c),var(--c));background-blend-mode:normal,normal,multiply,normal;clip-path:polygon(0 0,88% 1%,97% 4%,100% 13%,97% 24%,100% 41%,98% 58%,100% 77%,96% 91%,99% 98%,60% 100%,0 99%);filter:brightness(1.2)}
+#tabs button::before{content:"";position:absolute;inset:-4px -8px}
+#tabs .past{left:auto;right:calc(100% + .9%);padding:0 6px 0 0;background:linear-gradient(270deg,rgba(0,0,0,.75),transparent 45%),linear-gradient(90deg,rgba(40,20,8,.6),transparent 30%),url(img/paper3.jpg) center/420%,linear-gradient(var(--c),var(--c));background-blend-mode:normal,normal,multiply,normal;clip-path:polygon(100% 0,12% 1%,3% 4%,0 13%,3% 24%,0 41%,2% 58%,0 77%,4% 91%,1% 98%,40% 100%,100% 99%)}
+#tabs button:hover{--o:6px;filter:brightness(1.4)}#tabs .past:hover{--o:-6px}
+#tabs [aria-current]{--o:11px;color:#fff6e2;filter:brightness(1.65)}#tabs .past[aria-current]{--o:-11px}
+/* enlarged photo */
+#view{position:fixed;inset:0;z-index:20;display:none;place-items:center;border:0;padding:0;width:100%;background:rgba(6,4,3,.93);cursor:zoom-out}
+#view.on{display:grid;animation:fade .25s}@keyframes fade{from{opacity:0}}
+#view img{max-width:min(88vw,1100px);max-height:84vh;box-shadow:0 20px 60px #000}
+.side #view img{transform:rotate(90deg);max-width:82vh;max-height:80vw}
+#mode{position:fixed;right:14px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:9;display:none}
+.tall #mode{display:flex}.tall.shut #mode,.tall.shut .arrow{display:none!important}
+#mode button,#ask button{border:1px solid rgba(207,197,178,.38);background:rgba(16,12,10,.92);cursor:pointer;color:var(--bone)}
+#mode button{min-height:46px;padding:0 16px;font-size:15px;display:flex;align-items:center;gap:9px;border-radius:2px;white-space:nowrap}
+#mode svg{width:20px;height:20px;flex:none}
+#view.plate1 img{background:url(img/paper2.jpg) center/cover;padding:3vmin}
+/* first visit on a phone: choose how to read */
+#ask{position:fixed;inset:0;z-index:30;display:none;place-items:center;align-content:center;gap:22px;padding:24px;background:rgba(6,7,10,.9);text-align:center}
+#ask.on{display:grid;animation:fade .3s}
+#ask h2{margin:0;font:400 27px/1.2 var(--ko)}
+#ask div{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,360px)}
+#ask button{padding:22px 10px 18px;border-radius:2px;display:grid;justify-items:center;align-content:start;gap:10px;font-size:18px}
+#ask svg{width:74px;height:74px}#ask span{font-size:14px;line-height:1.45;color:#b9b3a5}
+/* upright reading: each page fills the width, scroll down through the pair */
+#list{position:fixed;inset:92px 0 calc(58px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;display:none;padding:18px 12px 96px;perspective:1400px}
+.up .arrow{bottom:64px;width:46px;height:46px;border-radius:2px;background:rgba(16,12,10,.92);border:1px solid rgba(207,197,178,.38);opacity:1;display:grid;place-items:center}.up .arrow svg{height:38px}.up .arrow[disabled]{opacity:.45}.up #prev{left:14px}.up #next{left:68px}
+@media(max-height:700px){.side #mode button{width:36px;padding:9px 0;font-size:13px}.side #mode svg{width:16px;height:16px}}
+.up #list{display:block}.up #scene{display:none}
+#list .page{position:relative;width:min(100%,560px);aspect-ratio:900/1240;margin:0 auto 16px;transform-origin:0 50%;animation:turn .55s ease-out}
+#list .page:nth-child(2){animation-delay:.07s;animation-fill-mode:backwards}
+#list.back .page{transform-origin:100% 50%;animation-name:turnb}
+@keyframes turn{from{transform:rotateY(-62deg);opacity:0}}@keyframes turnb{from{transform:rotateY(62deg);opacity:0}}
+#list .in{left:0;right:0}#list .zm{--z:28px}#list .page::before{left:0;right:0}#list .span{left:3%;top:12%;width:94%}#list .odd .span{display:none}
+.side #scene{transform:rotate(90deg)}.side header,.side footer,.side .arrow{display:none}.side #mode{right:6px;bottom:10px}.side #mode button{min-height:0;width:42px;padding:13px 0;writing-mode:vertical-rl;font-size:14px;background:rgba(16,17,21,.6)}.side #mode svg{transform:rotate(90deg)}
+.tall .arrow{top:auto;bottom:64px;margin:0;height:50px}.tall #prev{left:10px}.tall #next{left:62px;right:auto}
+#snd{position:absolute;right:max(14px,1.600vw);top:50%;width:40px;height:40px;margin-top:-20px;padding:0;border:0;background:none;color:#a49a87;cursor:pointer;display:grid;place-items:center;transition:color .2s}
+#snd:hover{color:#efe6d3}#snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round}
+#snd .x{display:none}#snd[aria-pressed=false]{color:#6e6555}#snd[aria-pressed=false] .x{display:inline}
+#snd.play svg{animation:sway 2.500s ease-in-out infinite}@keyframes sway{50%{transform:rotate(-7deg) translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){#snd.play svg{animation:none}}
+@media(max-width:700px){header{height:92px;flex-direction:column;justify-content:center;gap:0;padding:0 46px}#snd{top:10px;margin-top:0;right:6px}h1{font-size:20px}nav.menu button::after{left:12px;right:12px;bottom:8px}nav.menu button{height:44px;padding:0 12px}#moons{gap:0}#moons button{width:28px;font-size:14px}}
+@media(max-height:480px){header{height:40px}h1{font-size:16px}nav.menu button{height:40px;font-size:14px}footer{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="shut">
+<div id="bg"></div><canvas id="ash" aria-hidden="true"></canvas>
+<header>
+  <h1 lang="en">MIRRORLAND SYNDROME</h1>
+  <nav class="menu" id="menu" aria-label="메뉴"></nav>
+  <button type="button" id="snd" aria-pressed="true" aria-label="오르골 소리 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V5.500l10-2v12"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/><path class="x" d="M3 3l18 18"/></svg></button>
+</header>
+<main id="scene">
+  <div class="board bl"></div><div class="board br"></div><div class="spine"></div>
+  <nav id="tabs" aria-label="색인"></nav>
+  <div id="under"></div><div id="wrap"></div><div id="cover"><button type="button" class="front-face" aria-label="책 펼치기"></button><div class="back-face"><i></i></div></div><img class="bramble vl" src="pl/bramble.webp" alt="" draggable="false"><img class="bramble vr" src="pl/bramble.webp" alt="" draggable="false">
+</main>
+<button class="arrow" id="prev" type="button" aria-label="이전 장"><svg viewBox="0 0 46 88" aria-hidden="true"><path d="M30 18L14 44L30 70" fill="none" stroke="currentColor" stroke-width="1.200"/></svg></button>
+<button class="arrow" id="next" type="button" aria-label="다음 장"><svg viewBox="0 0 46 88" aria-hidden="true"><path d="M16 18L32 44L16 70" fill="none" stroke="currentColor" stroke-width="1.200"/></svg></button>
+<footer><div id="moons" role="group" aria-label="펼침면 이동"></div><button type="button" id="openb">책 펼치기</button></footer>
+<div id="list" tabindex="0" aria-label="지금 펼친 두 쪽"></div>
+<div id="mode"><button type="button"></button></div>
+<section id="ask" role="dialog" aria-modal="true" aria-labelledby="askh"><h2 id="askh">어떻게 볼까요?</h2><div>
+<button type="button" data-v="up"><svg viewBox="0 0 74 74" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="20" y="4" width="34" height="66" rx="6"/><path d="M27 14h20v34H27zM27 54h20v8H27z" fill="currentColor" fill-opacity=".22" stroke-width="1.200"/></svg>세로로 보기<span>한 쪽씩 크게<br>아래로 내려 보기</span></button>
+<button type="button" data-v="side"><svg viewBox="0 0 74 74" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="20" width="66" height="34" rx="6"/><path d="M14 27h23v20H14zM37 27h23v20H37z" fill="currentColor" fill-opacity=".22" stroke-width="1.200"/></svg>가로로 보기<span>휴대폰을 눕혀<br>양쪽 펼쳐 보기</span></button>
+</div></section>
+<button id="view" type="button" aria-label="닫기"><img alt=""></button>
+<p class="sr" id="say" aria-live="polite"></p>
+
+<!-- 표지 -->
+<template id="cvt"><div class="cv" lang="en"><b>BOOK II</b><strong>MIRRORLAND<span>SYNDROME</span></strong><i></i><img src="pl/hare.webp" alt="" draggable="false"></div></template>
+<!-- 책의 내용. section 하나가 한 쪽이고, .lines는 글이 들어갈 빈 줄, .plate는 제목이 들어갈 빈 칸입니다. -->
+<template id="pages">
+<section class="page fr"><div class="in"><h2 class="toch" lang="en">CONTENTS</h2><i class="rule" style="left:22%;top:18.5%;width:56%"></i><nav class="toc" aria-label="목차"><button type="button" data-go="2"><span>세계관</span><i></i><b>II</b></button><button type="button" data-go="4"><span>진영</span><i></i><b>III</b></button><button type="button" data-go="8"><span>인물</span><i></i><b>V</b></button><button type="button" data-go="16"><span>게임</span><i></i><b>IX</b></button><button type="button" data-go="20"><span>결말</span><i></i><b>XI</b></button></nav><div class="seal"><i style="--m:url(pl/p-k.png)"></i></div></div></section>
+<section class="page fr"><div class="in"><div class="ph eng " style="left:6%;top:12%;width:88cqw"><img src="pl/city.webp" alt="뒤집힌 도시와 보름달" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="lines" style="left:14%;top:66%;width:72%;height:21%"></div></div></section>
+<section class="page fr"><div class="in"><div class="plate" style="left:22%;top:10%;width:56%"></div><div class="ph eng " style="left:8%;top:24%;width:84cqw"><img src="pl/gears.webp" alt="톱니바퀴와 첨탑의 원더랜드" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="lines" style="left:14%;top:72%;width:72%;height:16%"></div></div></section>
+<section class="page fr"><div class="in"><div class="ph eng " style="left:6%;top:7%;width:88cqw"><img src="pl/castle.webp" alt="가시덩굴에 잠식된 폐성" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph eng " style="left:6%;top:49%;width:88cqw"><img src="pl/tea.webp" alt="아무도 없는 티파티 식탁" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page fr"><div class="in"><i class="st" style="left:36.5%;top:6.5%;width:27cqw;--m:url(ic/crimson-heart.svg);--c:#6a121c;opacity:0.94"></i><h2 class="fac">크림슨 하트<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Crimson Heart</span></h2><div class="ph arch" style="left:7.5%;top:43%;width:41cqw"><img src="art/c-heart.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:51.5%;top:43%;width:41cqw"><img src="art/c-rabbit.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page fr"><div class="in"><i class="st" style="left:36.5%;top:6.5%;width:27cqw;--m:url(ic/mad-tea-party.svg);--c:#21452f;opacity:0.94"></i><h2 class="fac">매드 티파티<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Mad Tea Party</span></h2><div class="ph arch" style="left:7.5%;top:43%;width:41cqw"><img src="art/c-hatter.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:51.5%;top:43%;width:41cqw"><img src="art/c-cheshire.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page fr"><div class="in"><i class="st" style="left:36.5%;top:6.5%;width:27cqw;--m:url(ic/blueveil.svg);--c:#1f3560;opacity:0.94"></i><h2 class="fac">블루베일<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Blueveil</span></h2><div class="ph arch" style="left:7.5%;top:43%;width:41cqw"><img src="art/c-bluemoth.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:51.5%;top:43%;width:41cqw"><img src="art/c-noel.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page fr"><div class="in"><i class="st" style="left:36.5%;top:6.5%;width:27cqw;--m:url(ic/silver-fang.svg);--c:#3d3e44;opacity:0.94"></i><h2 class="fac">실버팽<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Silver Fang</span></h2><div class="ph arch" style="left:7.5%;top:43%;width:41cqw"><img src="art/c-white.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:51.5%;top:43%;width:41cqw"><img src="art/c-jabberwock.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page ch cl"><div class="ph art"><img src="art/c-heart.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:66%;top:7%;width:26cqw;--m:url(pl/w-heart.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:63%;top:30%;width:32%"></div><div class="lines" style="left:64%;top:39%;width:30%;height:40%"></div><i class="st" style="left:73%;top:84%;width:12cqw;--m:url(ic/crimson-heart.svg);--c:#6a121c;opacity:0.9"></i></div></section>
+<section class="page ch cr"><div class="ph art"><img src="art/c-rabbit.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:8%;top:7%;width:26cqw;--m:url(pl/w-rabbit.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:5%;top:30%;width:32%"></div><div class="lines" style="left:6%;top:39%;width:30%;height:40%"></div><i class="st" style="left:15%;top:84%;width:12cqw;--m:url(ic/crimson-heart.svg);--c:#6a121c;opacity:0.9"></i></div></section>
+<section class="page ch cl"><div class="ph art"><img src="art/c-hatter.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:66%;top:7%;width:26cqw;--m:url(pl/w-hatter.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:63%;top:30%;width:32%"></div><div class="lines" style="left:64%;top:39%;width:30%;height:40%"></div><i class="st" style="left:73%;top:84%;width:12cqw;--m:url(ic/mad-tea-party.svg);--c:#21452f;opacity:0.9"></i></div></section>
+<section class="page ch cr"><div class="ph art"><img src="art/c-cheshire.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:8%;top:7%;width:26cqw;--m:url(pl/w-cheshire.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:5%;top:30%;width:32%"></div><div class="lines" style="left:6%;top:39%;width:30%;height:40%"></div><i class="st" style="left:15%;top:84%;width:12cqw;--m:url(ic/mad-tea-party.svg);--c:#21452f;opacity:0.9"></i></div></section>
+<section class="page ch cl"><div class="ph art"><img src="art/c-bluemoth.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:66%;top:7%;width:26cqw;--m:url(pl/w-bluemoth.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:63%;top:30%;width:32%"></div><div class="lines" style="left:64%;top:39%;width:30%;height:40%"></div><i class="st" style="left:73%;top:84%;width:12cqw;--m:url(ic/blueveil.svg);--c:#1f3560;opacity:0.9"></i></div></section>
+<section class="page ch cr"><div class="ph art"><img src="art/c-noel.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:8%;top:7%;width:26cqw;--m:url(pl/w-noel.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:5%;top:30%;width:32%"></div><div class="lines" style="left:6%;top:39%;width:30%;height:40%"></div><i class="st" style="left:15%;top:84%;width:12cqw;--m:url(ic/blueveil.svg);--c:#1f3560;opacity:0.9"></i></div></section>
+<section class="page ch cl"><div class="ph art"><img src="art/c-white.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:66%;top:7%;width:26cqw;--m:url(pl/w-white.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:63%;top:30%;width:32%"></div><div class="lines" style="left:64%;top:39%;width:30%;height:40%"></div><i class="st" style="left:73%;top:84%;width:12cqw;--m:url(ic/silver-fang.svg);--c:#3d3e44;opacity:0.9"></i></div></section>
+<section class="page ch cr"><div class="ph art"><img src="art/c-jabberwock.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:8%;top:7%;width:26cqw;--m:url(pl/w-jabberwock.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:5%;top:30%;width:32%"></div><div class="lines" style="left:6%;top:39%;width:30%;height:40%"></div><i class="st" style="left:15%;top:84%;width:12cqw;--m:url(ic/silver-fang.svg);--c:#3d3e44;opacity:0.9"></i></div></section>
+<section class="page fr"><div class="in"><div class="plate" style="left:22%;top:10%;width:56%"></div><div class="ph eng " style="left:5%;top:23%;width:90cqw"><img src="pl/chess.webp" alt="보름달 아래의 체스판" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="lines" style="left:14%;top:74%;width:72%;height:14%"></div></div></section>
+<section class="page fr"><div class="in"><div class="men"><div><i style="--m:url(pl/p-p.png)"></i></div><div><i style="--m:url(pl/p-n.png)"></i></div><div><i style="--m:url(pl/p-b.png)"></i></div><div><i style="--m:url(pl/p-r.png)"></i></div><div><i style="--m:url(pl/p-q.png)"></i></div><div><i style="--m:url(pl/p-k.png)"></i></div></div></div></section>
+<section class="page sp"><div class="ph eng span"><img src="pl/keep.webp" alt="홀로 온전한 백색 성" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="lines" style="left:14%;top:84%;width:72%;height:8%"></div></div></section>
+<section class="page sp"><div class="ph eng span"><img src="pl/keep.webp" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="lines" style="left:14%;top:84%;width:72%;height:8%"></div></div></section>
+<section class="page fr"><div class="in"><div class="plate" style="left:22%;top:10%;width:56%"></div><div class="ph eng " style="left:5%;top:23%;width:90cqw"><img src="pl/mirror.webp" alt="깨진 거울" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="lines" style="left:14%;top:74%;width:72%;height:14%"></div></div></section>
+<section class="page fr"><div class="in"><div class="ends"><div><b>I</b></div><div><b>II</b></div><div><b>III</b></div></div></div></section>
+<section class="page fr"><div class="in"><div class="ph eng " style="left:6%;top:12%;width:88cqw"><img src="pl/clock.webp" alt="시간이 멈춘 시계탑" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="lines" style="left:14%;top:66%;width:72%;height:21%"></div></div></section>
+<section class="page fr"><div class="in"><div class="lines" style="left:14%;top:11%;width:72%;height:56%"></div><i class="rule" style="left:18%;top:71%;width:64%"></i><i class="st" style="left:15.0%;top:78%;width:14cqw;--m:url(ic/crimson-heart.svg);--c:#6a121c;opacity:0.92"></i><i class="st" style="left:33.5%;top:78%;width:14cqw;--m:url(ic/mad-tea-party.svg);--c:#21452f;opacity:0.92"></i><i class="st" style="left:52.0%;top:78%;width:14cqw;--m:url(ic/blueveil.svg);--c:#1f3560;opacity:0.92"></i><i class="st" style="left:70.5%;top:78%;width:14cqw;--m:url(ic/silver-fang.svg);--c:#3d3e44;opacity:0.92"></i></div></section>
+</template>
+<script src="page-flip.js"></script>
+<script>
+{
+// 메뉴와 색인: page는 그 칸이 시작되는 쪽(0부터)
+const TABS=[
+ {page:0, name:'세계관',color:'#4a4f5c'},
+ {page:4, name:'진영',color:'#7a1c24'},
+ {page:8, name:'인물',color:'#23486b'},
+ {page:16,name:'게임',color:'#35573a'},
+ {page:20,name:'결말',color:'#5a3263'}];
+const R=1240/900,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let swiped=false,shut=true,busy=false,want=null,pf=null,cur=0,key='',side=false,up=false,view0='';
+try{view0=localStorage.getItem('mirrorland-view')||''}catch{}
+$('#menu').innerHTML=TABS.map(t=>`<button type="button">${t.name}</button>`).join('');
+$('#tabs').innerHTML=TABS.map((t,i)=>`<button type="button" style="--i:${i};--c:${t.color}">${t.name}</button>`).join('');
+const N=$('#pages').content.querySelectorAll('.page').length;
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+$('#moons').innerHTML=Array.from({length:N/2},(_,i)=>`<button type="button" aria-label="${i+1}번째 펼침면">${ROM[i]}</button>`).join('');
+$('#under').innerHTML=[6,5,4,3,2,1].map(k=>`<div class="sheet L" data-k="${k}" style="--d:${[0,.22,.05,.3,.12,.36,.2][k]}"></div><div class="sheet R" data-k="${k}" style="--d:${[0,.22,.05,.3,.12,.36,.2][k]}"></div>`).join('');
+const menu=$$('#menu button'),tabs=$$('#tabs button'),moons=$$('#moons button');
+function fit(){
+  const iw=innerWidth,ih=innerHeight,tall=iw<700&&ih>iw;side=tall&&view0==='side';up=tall&&!side;
+  const W=side?ih:iw,H=side?iw:ih,short=ih<=480;
+  const top=side?0:tall?92:short?40:64,bot=side?0:tall?120:short?4:58;
+  const tw=Math.max(24,Math.min(60,W*.042)),gut=side||tall||short?10:54;
+  const pw=Math.floor(Math.min((W-2*(tw+gut+10))/2,(H-top-bot)*(side?.86:.865)/R));
+  return {tall,tw,pw,ph:Math.round(pw*R),cy:side?ih/2:top+(ih-top-bot)/2-(tall?10:2)};
+}
+const on=(a,i)=>a.forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+function marks(n){
+  const p=n/(N-2),now=TABS.reduce((a,x,i)=>x.page<=n+1?i:a,0);
+  on(menu,shut?-1:now);on(tabs,now);on(moons,n>>1);
+  tabs.forEach((b,i)=>b.classList.toggle('past',TABS[i].page<=n+1));
+  $$('.sheet').forEach(s=>{const k=+s.dataset.k,l=s.classList.contains('L'),q=(l?.45+.5*p:.95-.5*p)*k;s.style.transform=`translate(${(l?-1:1)*q*.8}%,${[0,.5,-.35,.75,-.2,.9,.3][k]*(l?1:.8)}%) rotate(${(l?1:-1)*[0,.1,-.12,.3,-.2,.15,.35][k]}deg)`});
+  $('#prev').disabled=shut;$('#next').disabled=!shut&&n>=N-2;
+  $('#say').textContent=shut?'덮인 책. 표지':`${TABS[now].name}. ${n+1}, ${n+2}쪽 / ${N}쪽`;
+}
+const idle=()=>pf&&!shut&&!busy&&(up||pf.getState()==='read')&&!$('#view').classList.contains('on')&&!$('#ask').classList.contains('on');
+const SRC=[...$('#pages').content.querySelectorAll('.page')];
+const face=()=>$('#cvt').content.cloneNode(true);
+$('#cover .front-face').append(face());
+function list(dir){const l=$('#list');if(shut){const b=document.createElement('button');b.type='button';b.className='cover';b.setAttribute('aria-label','책 펼치기');b.append(face());l.replaceChildren(b);return}l.classList.toggle('back',dir<0);l.replaceChildren(...[cur-cur%2,cur-cur%2+1].map(i=>{const p=SRC[i].cloneNode(true);p.classList.add(i%2?'odd':'even','p'+(i%3+1));return p}));l.scrollTop=0}
+const jump=p=>{p=Math.max(0,Math.min(N-2,p));if(p===cur)return;const d=p-cur;cur=p;list(d);marks(cur)};
+const cls=document.body.classList,wait=ms=>new Promise(r=>setTimeout(r,calm.matches?0:ms));
+// 덮인 책 펼치기와 다시 덮기
+async function open(p){
+  if(!shut||busy)return;
+  if(document.body.classList.contains('tall')&&!view0){want=p??0;$('#ask').classList.add('on');return}
+  busy=true;shut=false;if(p){cur=p;pf.turnToPage(p)}
+  if(up){cls.remove('shut');list(1);marks(cur);busy=false;return}
+  cls.add('opening');cls.remove('shut');marks(cur);
+  await wait(1500);cls.add('fading');cls.remove('opening');await wait(380);cls.remove('fading');busy=false;
+}
+async function close(){
+  if(shut||busy)return;busy=true;shut=true;
+  if(up){cls.add('shut');list(-1);marks(cur);busy=false;return}
+  cls.add('opening');await wait(40);cls.add('closing','shut');cls.remove('opening');marks(cur);
+  await wait(1500);cls.remove('closing');busy=false;
+}
+const next=()=>shut?open():idle()&&(up?jump(cur+2):pf.flipNext('bottom')),prev=()=>idle()&&(cur<=0?close():up?jump(cur-2):pf.flipPrev('bottom'));
+const go=p=>{if(shut)return open(p);if(!idle())return;if(up)jump(p);else if(p!==pf.getCurrentPageIndex())pf.flip(p,'bottom')};
+function build(){
+  const f=fit(),k=[side,up,f.pw,f.tw].join();
+  document.body.classList.toggle('tall',f.tall);document.body.classList.toggle('side',side);document.body.classList.toggle('up',up);
+  $('#mode button').innerHTML=`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true">${side?'<rect x="5" y="1.500" width="10" height="17" rx="2"/>':'<rect x="1.500" y="5" width="17" height="10" rx="2"/>'}</svg>${side?'세로로 보기':'가로로 보기'}`;
+  root.style.setProperty('--cy',f.cy+'px');
+  if(k===key)return;key=k;
+  if(pf)pf.destroy();
+  cur-=cur%2;
+  $('#wrap').innerHTML='<div id="book" tabindex="0" role="group" aria-label="펼쳐진 책. 누르거나 좌우 방향키로 넘깁니다"></div>';
+  const book=$('#book');book.append($('#pages').content.cloneNode(true));
+  const pages=[...book.querySelectorAll('.page')];
+  pages.forEach((p,i)=>p.classList.add(i%2?'odd':'even','p'+(i%3+1)));
+  for(const [a,b] of [['--w',f.pw*2],['--h',f.ph],['--tw',f.tw]])root.style.setProperty(a,b+'px');
+  pf=new St.PageFlip(book,{width:f.pw,height:f.ph,size:'fixed',minWidth:20,usePortrait:false,showCover:false,drawShadow:true,maxShadowOpacity:.5,
+    flippingTime:calm.matches?1:1000,startZIndex:1,startPage:cur-cur%2,autoSize:false,mobileScrollSupport:false,swipeDistance:24,showPageCorners:false,useMouseEvents:!side});
+  pf.loadFromHTML(pages);
+  pf.on('flip',e=>{cur=e.data;marks(cur)});
+  if(up)list(1);else $('#list').replaceChildren();
+  marks(cur);
+}
+const pick=v=>{view0=v;try{localStorage.setItem('mirrorland-view',v)}catch{}build();const a=$('#ask');if(a.classList.contains('on')){a.classList.remove('on');open(want)}};
+build();
+[menu,tabs].forEach(a=>a.forEach((b,i)=>b.addEventListener('click',()=>go(TABS[i].page))));
+moons.forEach((b,i)=>b.addEventListener('click',()=>go(i*2)));
+$('#next').addEventListener('click',next);$('#openb').addEventListener('click',()=>open());$('#cover .front-face').addEventListener('click',()=>open());$('#prev').addEventListener('click',prev);
+// 사진을 누르면 크게 열기
+const view=$('#view');let back=null;
+const hide=()=>{view.classList.remove('on');back&&back.isConnected&&back.focus({preventScroll:true})};
+['#wrap','#list'].forEach(q=>$(q).addEventListener('click',e=>{if(q==='#list'){swiped=false;if(shut)return void open()}const t=e.target.closest('[data-go]');if(t){if(!swiped)go(+t.dataset.go);return}const z=e.target.closest(up?'.ph':'.zm'),b=z&&z.closest('.ph');if(!b||swiped||!idle())return;back=b.querySelector('.zm');const i=b.querySelector('img');view.firstElementChild.src=i.src;view.firstElementChild.alt=i.alt;view.classList.toggle('plate1',b.classList.contains('eng'));view.classList.add('on');view.focus()}));
+view.addEventListener('click',hide);
+// 터치와 옆으로 눕힌 화면은 직접 처리: 누르면 넘기고, 밀면 민 방향으로 넘긴다
+let d0=null,touch=false;
+const wrap=$('#wrap');
+wrap.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch';swiped=false;d0=side||touch?[e.clientX,e.clientY,!!e.target.closest('.zm,.toc button')]:null},true);
+wrap.addEventListener('touchstart',e=>e.stopPropagation(),{capture:true,passive:true});
+wrap.addEventListener('mousedown',e=>{if(touch||side)e.stopPropagation()},true);
+wrap.addEventListener('pointercancel',()=>{d0=null});
+wrap.addEventListener('pointerup',e=>{if(!d0)return;
+  const b=wrap.getBoundingClientRect(),p=side?e.clientY:e.clientX,d=p-d0[side?1:0],o=side?e.clientX-d0[0]:e.clientY-d0[1],pic=d0[2];d0=null;
+  if(Math.abs(d)>24){swiped=true;if(Math.abs(d)>Math.abs(o))d<0?next():prev()}
+  else if(!pic&&Math.abs(o)<24)p>(side?b.top+b.height/2:b.left+b.width/2)?next():prev()});
+$('#mode button').addEventListener('click',()=>pick(side?'up':'side'));
+$$('#ask button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.v)));
+// 세로 보기: 옆으로 밀어도 넘어간다
+let s0=null;
+$('#list').addEventListener('touchstart',e=>{s0=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+$('#list').addEventListener('touchend',e=>{if(!s0)return;const a=e.changedTouches[0],dx=a.clientX-s0[0],dy=a.clientY-s0[1];s0=null;if(Math.abs(dx)>50&&!shut&&Math.abs(dx)>Math.abs(dy)*1.6)dx<0?next():prev()},{passive:true});
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(build,160)});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape')return hide();
+  if(e.key===' '&&e.target.closest('button'))return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+});
+addEventListener('pointermove',e=>{if(calm.matches||e.pointerType==='touch')return;$('#bg').style.transform=`translate(${(.5-e.clientX/innerWidth)*16}px,${(.5-e.clientY/innerHeight)*10}px)`});
+// 흩날리는 재
+const c=$('#ash'),x=c.getContext('2d');let A=[];
+const size=()=>{c.width=innerWidth;c.height=innerHeight;A=Array.from({length:Math.min(70,innerWidth/18)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:.6+Math.random()*1.9,v:.15+Math.random()*.4,s:Math.random()*6}))};
+const draw=m=>{x.clearRect(0,0,c.width,c.height);x.fillStyle='#b8a68a';for(const p of A){if(m){p.y-=p.v;p.x+=Math.sin(p.s+=.008)*.35;if(p.y<-5){p.y=c.height+5;p.x=Math.random()*c.width}}x.globalAlpha=.08+.22*(p.r/2.5);x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}};
+size();draw(false);addEventListener('resize',()=>{size();draw(false)});
+const loop=()=>{if(!calm.matches)draw(true);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}
+
+// 오르골 소리: 브라우저 규칙상 처음 누르거나 키를 칠 때 시작돼요
+const snd={ctx:null,buf:null,src:null,g:null,on:true,loading:null};
+try{snd.on=localStorage.getItem('mirrorland-sound')!=='off'}catch{}
+const sb=document.querySelector('#snd');
+const paint=()=>{sb.setAttribute('aria-pressed',snd.on);sb.setAttribute('aria-label',snd.on?'오르골 소리 끄기':'오르골 소리 켜기');sb.classList.toggle('play',!!snd.src)};
+function sndStart(){
+  if(!snd.on||snd.src)return;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!snd.ctx){snd.ctx=new AC();snd.g=snd.ctx.createGain();snd.g.gain.value=0;snd.g.connect(snd.ctx.destination)}
+  if(snd.ctx.state!=='running')snd.ctx.resume();
+  snd.loading??=fetch('snd/musicbox.mp3').then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>snd.ctx.decodeAudioData(a,ok,no))).then(b=>snd.buf=b).catch(()=>{snd.loading=null});
+  snd.loading.then(()=>{
+    if(!snd.buf||!snd.on||snd.src)return;
+    const s=snd.ctx.createBufferSource();s.buffer=snd.buf;s.loop=true;s.loopStart=0;s.loopEnd=Math.min(snd.buf.duration,90);
+    s.connect(snd.g);s.start();snd.src=s;const t=snd.ctx.currentTime;
+    snd.g.gain.cancelScheduledValues(t);snd.g.gain.setValueAtTime(0,t);snd.g.gain.linearRampToValueAtTime(.34,t+2.500);paint();
+  });
+}
+function sndStop(){
+  if(!snd.src)return;const s=snd.src,t=snd.ctx.currentTime;snd.src=null;
+  snd.g.gain.cancelScheduledValues(t);snd.g.gain.setValueAtTime(snd.g.gain.value,t);snd.g.gain.linearRampToValueAtTime(0,t+.6);
+  s.stop(t+.65);paint();
+}
+sb.addEventListener('click',()=>{snd.on=!snd.on;try{localStorage.setItem('mirrorland-sound',snd.on?'on':'off')}catch{}snd.on?sndStart():sndStop();paint()});
+const kick=e=>{if(e.target.closest&&e.target.closest('#snd'))return;sndStart()};
+addEventListener('pointerdown',kick,true);addEventListener('keydown',kick,true);
+document.addEventListener('visibilitychange',()=>{if(!snd.ctx)return;document.hidden?snd.ctx.suspend():snd.src&&snd.ctx.resume()});
+paint();
+</script>
+</body>
+</html>
