@@ -5,7 +5,7 @@
 <title>미러랜드 증후군</title>
 <meta name="claude:search" content="An illustrated world guide shaped as a scorched antique storybook bound in thorns, lying on a dark table. Pages curl over on click; parchment index tabs, a top menu and roman numerals jump between world, factions, characters, games and endings. Copper-plate engravings, colour portraits, blank text areas. A cruel fairy tale or gothic game lore site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Gowun+Batang&family=IM+Fell+English&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Nanum+Myeongjo:wght@700;800&family=Gowun+Batang:wght@400;700&family=IM+Fell+English&family=Song+Myung&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#1c130d;--bone:#cfc5b2;--old:"IM Fell English","Song Myung",serif;--ko:"Song Myung","Gowun Batang",serif}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
@@ -48,7 +48,7 @@ footer{position:fixed;inset:auto 0 0;height:58px;display:flex;align-items:center
 .back-face{transform:rotateY(180deg);background:linear-gradient(rgba(10,7,6,.52),rgba(10,7,6,.62)),url(img/leather.jpg) center/150% 110%}
 .back-face i{position:absolute;inset:3.3% 0 3.6% 5%;background:url(pl/burn-l.webp) center/100% 100%,linear-gradient(270deg,rgba(14,9,6,.86),transparent 14%),url(img/paper2.jpg) center/100% 100%;-webkit-mask:url(img/ml.png) center/100% 100%;mask:url(img/ml.png) center/100% 100%}
 .cv{position:absolute;inset:0;container-type:size;overflow:hidden;border-radius:1px .4em .4em 1px;text-align:center;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(255,226,190,.07) 3.5%,rgba(0,0,0,.25) 7.5%,rgba(0,0,0,.75) 9.2%,transparent 9.3%),linear-gradient(180deg,transparent 46%,rgba(0,0,0,.6) 46.500%,rgba(255,226,190,.16) 48%,rgba(255,226,190,.07) 51%,rgba(0,0,0,.7) 54%,transparent 56%) 0 0/9.2% 20% repeat-y,linear-gradient(rgba(14,9,7,.45),rgba(14,9,7,.45)),url(img/leather.jpg) 0 50%/auto 130%}
-.cv::before{content:"";position:absolute;inset:0 0 0 9.2%;background:url(pl/burn-r.webp) center/100% 100%,linear-gradient(90deg,rgba(20,12,6,.8),rgba(30,18,10,.25) 1.600%,transparent 6%),url(img/paper1.jpg) center/100% 100%;-webkit-mask:url(img/mr.png) center/100% 100%;mask:url(img/mr.png) center/100% 100%}
+.cv::before{content:"";position:absolute;inset:0 0 0 9.2%;border-radius:0 .35em .35em 0;background:linear-gradient(90deg,rgba(20,12,6,.8),rgba(30,18,10,.25) 1.600%,transparent 6%),radial-gradient(ellipse 75% 70% at 52% 48%,transparent 60%,rgba(70,44,20,.28)),url(img/paper1.jpg) center/100% 100%;box-shadow:inset 0 0 0 1px rgba(60,38,18,.35),inset -.3em 0 .6em rgba(60,38,18,.18)}
 .cv::after{content:"";position:absolute;inset:1.600% 2.600% 1.600% 12%;background:url(pl/cvr-frame.png) center/100% 100%;opacity:.9}
 .cv>*{position:absolute;z-index:1;left:12%;right:2.600%;margin:0 auto;display:block}
 .cv b{top:17.500cqw;font:400 4.400cqw/1 var(--old);letter-spacing:.2em;text-indent:.2em}
@@ -56,8 +56,10 @@ footer{position:fixed;inset:auto 0 0;height:58px;display:flex;align-items:center
 .cv i{top:51.500cqw;width:50cqw;aspect-ratio:920/120;background:url(pl/divider.png) center/100% 100%}
 .cv img{top:60cqw;height:67cqw;width:auto;transform:translateX(1.500cqw)}
 #cover,.bramble{will-change:transform}
-#scene,.bramble{transition:translate 1.5s cubic-bezier(.55,.06,.3,1)}
-.shut #scene{translate:-25% 0}.shut.side #scene{translate:0 calc(var(--w)*-.25)}.shut .vl{translate:22.570% 0}
+#scene{transition:translate 1.5s cubic-bezier(.55,.06,.3,1)}
+.bramble{transition:opacity 1.1s ease .95s,scale 1.6s cubic-bezier(.2,.7,.3,1) .8s}
+.shut .bramble,.closing .bramble{opacity:0;scale:.97;transition:opacity .35s,scale .35s}
+.shut #scene{translate:-25% 0}.shut.side #scene{translate:0 calc(var(--w)*-.25)}
 .shut #wrap,.shut #under,.opening #wrap,.opening #under{clip-path:inset(-20% -20% -20% 50%)}
 .shut .bl,.opening .bl,.shut .spine,.opening .spine{visibility:hidden}
 #tabs{transition:opacity .5s}.shut #tabs,.opening #tabs{opacity:0;visibility:hidden}
@@ -70,7 +72,8 @@ footer{position:fixed;inset:auto 0 0;height:58px;display:flex;align-items:center
 .sheet{position:absolute;top:0;width:50%;height:100%;background:url(img/paper2.jpg) center/100% 100%;-webkit-mask:var(--mk) center/100% 100%;mask:var(--mk) center/100% 100%;transition:transform .5s}
 .sheet::after{content:"";position:absolute;inset:0;background:rgba(22,14,8,calc(var(--d) + .2))}
 .L{left:0;--mk:url(img/ml.png)}.R{right:0;--mk:url(img/mr.png)}
-#wrap{position:absolute;inset:0;cursor:pointer;touch-action:pan-y}.side #wrap{touch-action:none}
+#wrap{position:absolute;inset:0;cursor:pointer;touch-action:pan-y}
+.tn-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,10,5,.9),rgba(18,10,5,.75));pointer-events:none;opacity:0}.side #wrap{touch-action:none}
 .page{overflow:hidden;background:#b9a684 center/100% 100%;color:var(--ink)}
 .odd{-webkit-mask:url(img/mr.png) center/100% 100%;mask:url(img/mr.png) center/100% 100%}
 .even{-webkit-mask:url(img/ml.png) center/100% 100%;mask:url(img/ml.png) center/100% 100%}
@@ -89,16 +92,128 @@ footer{position:fixed;inset:auto 0 0;height:58px;display:flex;align-items:center
 .zm::before{content:"";position:absolute;inset:-11px}.zm svg{width:60%;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;pointer-events:none}.zm:hover{background:#6a121c}
 .cl .zm{right:auto;left:13%;bottom:8%}.cr .zm{right:13%;bottom:8%}.arch .zm{right:15%;bottom:8.500%}.span .zm{right:9%;bottom:12%}.even .span .zm{display:none}#list .even .span .zm{display:grid}
 .in{pointer-events:none}.in .ph{pointer-events:auto}
-.ph img{pointer-events:none;display:block;width:100%;height:100%;object-fit:cover}
-.eng{aspect-ratio:1.5625}
+.ph{translate:calc(var(--dx,0)*1cqw) calc(var(--dy,0)*1cqh);scale:var(--sc,1)}
+.crop{position:absolute;inset:0;overflow:hidden;display:block;pointer-events:none}
+.ph img{pointer-events:none;display:block;position:absolute;object-fit:cover;width:calc(var(--zs,1)*100%);height:calc(var(--zs,1)*100%);left:calc((1 - var(--zs,1))*var(--ox,.5)*100%);top:calc((1 - var(--zs,1))*var(--oy,.5)*100%);object-position:calc(var(--ox,.5)*100%) calc(var(--oy,.5)*100%)}
+/* edit mode */
+#ed{position:fixed;left:14px;bottom:14px;z-index:60;width:250px;padding:12px 14px;background:rgba(16,12,10,.95);border:1px solid rgba(207,197,178,.45);color:#e6dccb;font:14px/1.45 "Gowun Batang",serif;display:none}
+.editing #ed{display:block}#ed b{display:block;font-size:15px;margin-bottom:4px}#ed small{display:block;color:#a89d8a;font-size:12px;margin:6px 0}
+#ed .row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}#ed button{flex:1;min-width:44px;min-height:30px;border:1px solid rgba(207,197,178,.4);background:#2a1f19;color:#efe6d3;font:13px "Gowun Batang",serif;cursor:pointer;padding:3px 6px}
+#ed button:hover{background:#6a121c}#ed .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:150px;margin:8px auto 2px}#ed .pad button{min-height:36px;font-size:15px}#ed textarea{width:100%;height:90px;margin-top:6px;background:#0d0a08;color:#cfc5b2;font:11px monospace;border:1px solid #555;display:none}
+.editing .ph{cursor:pointer;outline:1px dashed rgba(255,230,180,.35)}.editing .ph.sel{outline:2px solid #e0b25a;z-index:5}.editing .ph .zm{display:none}
+.eng{aspect-ratio:1.5625}.eng.tall{aspect-ratio:1000/1438}
 .span{top:8%;width:160%}.even .span{left:20%}.odd .span{left:-80%}
-.art{top:0;height:100%;width:72%}.art img{filter:saturate(.9) contrast(1.04)}
+.art{top:0;height:100%;width:62%}.art img{filter:saturate(.9) contrast(1.04)}
 .cl .art{left:0;-webkit-mask:url(pl/ink-l.webp) center/100% 100%;mask:url(pl/ink-l.webp) center/100% 100%}
 .cr .art{right:0;-webkit-mask:url(pl/ink-r.webp) center/100% 100%;mask:url(pl/ink-r.webp) center/100% 100%}
-.arch{aspect-ratio:100/168}.arch img{object-position:50% 4%;padding-top:17%;background:#140d0a;--a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 168'%3E%3Cpath d='M11 157V65Q13 37 50 17Q87 37 89 65V157Z'/%3E%3C/svg%3E");-webkit-mask:var(--a) center/100% 100%;mask:var(--a) center/100% 100%}
+.arch{aspect-ratio:100/168;--a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 168'%3E%3Cpath d='M11 157V65Q13 37 50 17Q87 37 89 65V157Z'/%3E%3C/svg%3E")}.arch .crop{top:10.12%;background:#140d0a;-webkit-mask:var(--a) 50% 100%/100% 111.25% no-repeat;mask:var(--a) 50% 100%/100% 111.25% no-repeat}
 .arch>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ink)}.arch>svg path{stroke-width:1.700}.arch>svg path+path{stroke-width:.6}
 .fac{position:absolute;left:0;right:0;top:26.5%;margin:0;text-align:center;font:400 8.400cqw/1.15 var(--ko)}
 .fac svg{display:block;width:52cqw;margin:1.300cqw auto 1.600cqw}.fac span{display:block;font:700 3.700cqw/1.1 "Cinzel Decorative","IM Fell English",serif;letter-spacing:.03em}
+.mul img{mix-blend-mode:multiply}.old img{filter:sepia(.18) saturate(.9) contrast(.97)}
+.prof{position:absolute;text-align:center;color:#120a05;word-break:keep-all;text-shadow:0 0 .35em rgba(236,222,194,.6)}
+.prof h3{margin:0;font:800 8.6cqw/1.05 "Nanum Myeongjo",var(--ko);letter-spacing:.08em}
+.prof h3 span{display:block;margin-top:1.4cqw;font:700 2.9cqw/1 "Cinzel Decorative","IM Fell English",serif;letter-spacing:.14em;color:var(--fc)}
+.prof svg{display:block;width:26cqw;margin:1.6cqw auto 2cqw;color:var(--ink)}
+.prof .tag{margin:0 0 3cqw;font:800 3cqw/1.55 "Nanum Myeongjo",var(--ko);color:#4a1c12}
+.prof dl{display:grid;grid-template-columns:auto 1fr;margin:0;text-align:left;font:800 3cqw/1.4 "Nanum Myeongjo",var(--ko);border-top:1.5px solid rgba(40,24,12,.55)}
+.prof dt,.prof dd{margin:0;padding:1.5cqw 0;border-bottom:1px dotted rgba(40,24,12,.55)}
+.prof dt{padding-right:2.6cqw;color:var(--fc);font:800 3cqw/1.4 "Nanum Myeongjo",var(--ko);white-space:nowrap}
+.prof h4{display:flex;align-items:center;gap:1.8cqw;margin:3.2cqw 0 1.8cqw;font:800 3.2cqw/1 "Nanum Myeongjo",var(--ko);color:var(--fc);letter-spacing:.12em}
+.prof h4::before,.prof h4::after{content:"";flex:1;border-top:1.5px solid rgba(40,24,12,.55)}
+.prof dd{font-size:2.75cqw}
+.prof .kw{display:grid;grid-template-columns:1fr 1fr;gap:.3em .6em}.prof .kw i{font-style:normal;white-space:nowrap}
+.prof h3{white-space:nowrap}
+.prof .ab{margin:0 0 1.8cqw;text-align:left;font:700 2.85cqw/1.5 "Nanum Myeongjo",var(--ko)}
+.prof .ab b{display:block;font:800 3.4cqw/1.3 "Nanum Myeongjo",var(--ko);margin-bottom:.4cqw}
+.prof .ab b::before{content:"◆";color:var(--fc);font-size:.65em;margin-right:.6em;vertical-align:.18em}
+.tale,.prof,.toc{isolation:isolate}
+.tale::before,.prof::before,.toc::before{content:"";position:absolute;z-index:-1;inset:-4cqw -6cqw;background:radial-gradient(farthest-side,rgba(234,219,190,.72) 60%,rgba(226,209,178,.42) 84%,rgba(226,209,178,0));filter:blur(3cqw);pointer-events:none}
+.tale{position:absolute;font:700 3.200cqw/1.62 "Gowun Batang",var(--ko);color:#120a05;word-break:keep-all;text-align:left;text-shadow:0 0 .35em rgba(236,222,194,.6)}
+.tale p{margin:0 0 .45em}.tale p:last-child{margin:0}.tale b{color:#6a121c}.tale .hit{font-size:1.12em;letter-spacing:.02em;color:#1d0d06}
+.tale .end{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.5em;margin:0;text-align:center}
+.ttl .end{position:static}
+.tale .end::before,.tale .end::after{content:"";flex:1;height:.9em;background:url(pl/rule.png) center/100% 100% no-repeat;opacity:.8}
+.tale .end::after{transform:scaleX(-1)}
+.tale .end b{position:relative;display:inline-block;font:400 2.300em/1 var(--ko);letter-spacing:.14em;margin-right:-.14em;color:#120a06;text-shadow:0 0 .02em #000,0 .05em .25em rgba(0,0,0,.3)}
+.tale .end b::after{content:attr(data-t);position:absolute;left:0;right:.14em;top:86%;transform:scaleY(-1);opacity:.5;-webkit-mask:linear-gradient(0deg,#000 10%,transparent 70%);mask:linear-gradient(0deg,#000 10%,transparent 70%);filter:blur(.4px);text-shadow:none}
+.tale.sm .end b{font-size:1.65em}
+.info{position:absolute;font:800 3.7cqw/1.6 "Nanum Myeongjo",var(--ko);color:#120a05;word-break:keep-all;text-align:left;text-shadow:0 0 .35em rgba(236,222,194,.6)}
+.info::before{content:"";position:absolute;z-index:-1;inset:-4cqw -6cqw;background:radial-gradient(farthest-side,rgba(234,219,190,.72) 60%,rgba(226,209,178,.42) 84%,transparent);filter:blur(3cqw)}
+.info p{margin:0 0 3cqw}
+.info dl{display:grid;grid-template-columns:auto 1fr;margin:3cqw 0 0;border-top:1.5px solid rgba(40,24,12,.55)}
+.info dt,.info dd{margin:0;padding:2.4cqw 0;border-bottom:1px dotted rgba(40,24,12,.55)}
+.info dt{padding-right:4cqw;font:800 3.7cqw/1.6 "Nanum Myeongjo",var(--ko);color:#6a121c;white-space:nowrap}
+.info .flip{display:grid;grid-template-columns:1fr auto 1.25fr;align-items:center;margin-top:3cqw;border-top:1.5px solid rgba(40,24,12,.55)}
+.info .flip>*{padding:2.8cqw 0;border-bottom:1px dotted rgba(40,24,12,.55)}
+.info .flip b{font:800 3.7cqw/1.4 "Nanum Myeongjo",var(--ko);color:#6a121c}
+.info .flip i{font-style:normal;padding:2.8cqw 3cqw;color:#6a121c}
+.info .flip span:nth-child(3n){color:#120a05}
+.decree .to{font:800 3.6cqw/1.5 "Nanum Myeongjo",var(--ko);text-align:center;margin-bottom:2.6cqw}
+.decree ol{list-style:none;margin:0;padding:0;border-top:1.5px solid rgba(40,24,12,.55)}
+.decree li{display:grid;grid-template-columns:6.5cqw 1fr;align-items:baseline;padding:1.5cqw 0;border-bottom:1px dotted rgba(40,24,12,.55)}
+.decree li em{font:400 3.6cqw/1 "IM Fell English SC",serif;font-style:normal;color:#6a121c}
+.decree li:last-child span{color:#6a121c}
+.decree .sign{margin:2.6cqw 0 0;text-align:right;font:400 3.6cqw/1.4 "Nanum Myeongjo",var(--ko)}
+.decree .sign::before{content:"— "}
+.tale .last{margin-top:1.2em;font-size:1.08em;color:#6a121c}
+.seal.pm{top:auto;bottom:8%;width:27cqw}
+.decree{font-size:3.4cqw;line-height:1.55}
+.mapcap{text-align:center;font-size:4.2cqw}
+.mapcap .mk{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.2em;border:2px solid #120a05;border-radius:50%;background:#120a05;-webkit-mask:none}
+.men.gm div{grid-template-rows:1fr auto}
+.men.gm div::after{display:none}
+.men.gm p{margin:1.4cqw 0 0;text-align:center;border-top:1px solid rgba(40,24,12,.55);padding-top:1.4cqw;color:#120a05}
+.men.gm b{display:block;font:800 4.2cqw/1.2 "Nanum Myeongjo",var(--ko)}
+.men.gm span{display:block;font:800 4cqw/1.3 "Nanum Myeongjo",var(--ko);color:#6a121c;margin-top:.6cqw}
+.games{font-size:3.1cqw;line-height:1.5}
+.gcard{margin-bottom:4.4cqw}
+.gcard h5{display:flex;align-items:flex-end;gap:2cqw;margin:0 0 1.6cqw;font:800 4.4cqw/1 "Nanum Myeongjo",var(--ko);color:#120a05}
+.gcard h5 i{width:6.4cqw;height:7.6cqw;background:#120a05;-webkit-mask:var(--m) center bottom/auto 112% no-repeat;mask:var(--m) center bottom/auto 112% no-repeat}
+.gcard h5 em{margin-left:auto;font:800 3.7cqw/1.3 "Nanum Myeongjo",var(--ko);font-style:normal;color:#6a121c}
+.gcard dd{font-weight:800;font-family:"Nanum Myeongjo",var(--ko)}
+.gcard dl{display:grid;grid-template-columns:auto 1fr;margin:0;border-top:1.5px solid rgba(40,24,12,.55)}
+.gcard dt,.gcard dd{margin:0;padding:1.5cqw 0;border-bottom:1px dotted rgba(40,24,12,.5)}
+.gcard dt{padding-right:3.4cqw;font:800 3.1cqw/1.5 "Nanum Myeongjo",var(--ko);color:#6a121c}
+.prev1,.cta a,.cta button{pointer-events:auto}
+.prev1{position:absolute;left:50%;top:79%;transform:translateX(-50%);width:56%;display:grid;justify-items:center;gap:1cqw;padding:2.4cqw 2cqw;text-decoration:none;color:#120a05;border:1.5px solid rgba(40,24,12,.6);outline:1px solid rgba(40,24,12,.35);outline-offset:4px;background:rgba(236,222,194,.35)}
+.prev1.big{top:74%;width:64%;padding:3.4cqw 2cqw}.prev1.big b{font-size:6.2cqw}
+.prev1 small{font:700 2.8cqw/1 "Gowun Batang",var(--ko);color:#6a121c;letter-spacing:.2em}
+.prev1 b{font:400 5.2cqw/1.1 var(--ko);letter-spacing:.06em}
+.prev1 span{font:700 2.9cqw/1 "Gowun Batang",var(--ko)}
+.prev1:hover b{color:#6a121c}
+.cta{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:5cqw;text-align:center}
+.cta .seal{position:relative;left:auto;top:auto;transform:none;width:34cqw}
+.cta .q{margin:0;font:400 5.6cqw/1.3 var(--ko);color:#120a05;text-shadow:0 0 .35em rgba(236,222,194,.7)}
+.cta .yn{display:flex;gap:5cqw}
+.cta .yn a,.cta .yn button{min-width:22cqw;padding:2.6cqw 4cqw;font:400 4.4cqw/1 var(--ko);color:#f3e7cf;background:#3a1418;border:1.5px solid #6a121c;outline:1px solid rgba(40,24,12,.5);outline-offset:3px;text-decoration:none;cursor:pointer}
+.cta .yn button{background:transparent;color:#120a05;border-color:rgba(40,24,12,.6)}
+.cta .yn a:hover{background:#6a121c}
+.cta .nomsg{margin:0;min-height:1.4em;font:700 3.4cqw/1.4 "Gowun Batang",var(--ko);color:#6a121c;opacity:0;transition:opacity .4s}
+.cta.said .nomsg{opacity:1}.cta.said .no{display:none}
+.relp .span{top:13%;width:168%;aspect-ratio:1.6}.relp .span .zm{bottom:-4%}.relp.even .span{left:16%}.relp.odd .span{left:-84%}
+.relp .mapcap{display:none}
+.relm{display:none}
+#list .relm{display:block;left:4%;width:92%}#list .relp .relm{top:2%}
+#list .relp .span{display:none}#list .relp .mapcap{display:none}
+.page .prof{scale:1.09;translate:0 -3.4cqh;transform-origin:50% 0}
+.page .games{scale:1.06;transform-origin:50% 0}
+.page .info:not(.games):not(.mapcap){scale:1.12;transform-origin:50% 0}
+#list .page .prof,#list .page .games,#list .page .info{scale:none;translate:none}
+.span .rf{position:absolute;width:13.375%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;z-index:2}.span .rf .crop{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.tale[style*="cqw"] p{font-family:"Nanum Myeongjo",var(--ko);font-weight:800}
+.decree{left:15%!important;width:70%!important;font-size:3.15cqw!important;line-height:1.5!important}
+.page>.in::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 56% at 50% 50%,rgba(255,247,228,.34),rgba(255,247,228,.16) 55%,transparent 82%)}
+.maplg{display:none}
+#list .relm .zm{top:2%;bottom:auto;right:2%;left:auto}
+#list .mapp .span{top:22%!important;left:5%!important;width:93%!important}
+#list .mapp.even .mapcap{top:72%!important;font-size:4.6cqw}
+#list .mapp.odd .mapcap{display:none}
+#list .mapp.odd .maplg{display:block;left:12%;top:9%;width:76%;font-size:4cqw}
+.maplg .h{text-align:center;font-size:1.25em;margin-bottom:3cqw}
+.maplg dl{margin:0;border-top:1.5px solid rgba(40,24,12,.55)}
+.maplg dt{margin:0;padding-top:2.4cqw;color:#6a121c;font-size:1.1em}
+.maplg dd{margin:0;padding:.6cqw 0 2.4cqw;border-bottom:1px dotted rgba(40,24,12,.5)}
 .lines{background:repeating-linear-gradient(180deg,transparent 0 calc(4.4cqw - 1px),rgba(40,24,12,.24) calc(4.4cqw - 1px) 4.4cqw)}
 .plate{height:13cqw;background:url(pl/rule.png) 50% 100%/100% auto no-repeat}
 .rule{aspect-ratio:900/84;background:url(pl/rule.png) center/100% 100%}
@@ -154,8 +269,8 @@ footer{position:fixed;inset:auto 0 0;height:58px;display:flex;align-items:center
 #list .page:nth-child(2){animation-delay:.07s;animation-fill-mode:backwards}
 #list.back .page{transform-origin:100% 50%;animation-name:turnb}
 @keyframes turn{from{transform:rotateY(-62deg);opacity:0}}@keyframes turnb{from{transform:rotateY(62deg);opacity:0}}
-#list .in{left:0;right:0}#list .zm{--z:28px}#list .page::before{left:0;right:0}#list .span{left:3%;top:12%;width:94%}#list .odd .span{display:none}
-.side #scene{transform:rotate(90deg)}.side header,.side footer,.side .arrow{display:none}.side #mode{right:6px;bottom:10px}.side #mode button{min-height:0;width:42px;padding:13px 0;writing-mode:vertical-rl;font-size:14px;background:rgba(16,17,21,.6)}.side #mode svg{transform:rotate(90deg)}
+#list .in{left:0;right:0}#list .zm{--z:28px}#list .page::before{left:0;right:0}#list .span{left:4.4%;top:12%;width:94%}#list .odd .span{display:none}
+.side #scene{transform:rotate(90deg)}.side header,.side footer,.side .arrow{display:none}.side #mode{right:6px;bottom:10px}.side #mode button{min-height:0;width:42px;padding:13px 0;writing-mode:vertical-rl;text-orientation:sideways;font-size:14px;background:rgba(16,17,21,.6)}.side #mode svg{transform:rotate(90deg)}
 .tall .arrow{top:auto;bottom:64px;margin:0;height:50px}.tall #prev{left:10px}.tall #next{left:62px;right:auto}
 #snd{position:absolute;right:max(14px,1.600vw);top:50%;width:40px;height:40px;margin-top:-20px;padding:0;border:0;background:none;color:#a49a87;cursor:pointer;display:grid;place-items:center;transition:color .2s}
 #snd:hover{color:#efe6d3}#snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round}
@@ -165,6 +280,19 @@ footer{position:fixed;inset:auto 0 0;height:58px;display:flex;align-items:center
 @media(max-width:700px){header{height:92px;flex-direction:column;justify-content:center;gap:0;padding:0 46px}#snd{top:10px;margin-top:0;right:6px}h1{font-size:20px}nav.menu button::after{left:12px;right:12px;bottom:8px}nav.menu button{height:44px;padding:0 12px}#moons{gap:0}#moons button{width:28px;font-size:14px}}
 @media(max-height:480px){header{height:40px}h1{font-size:16px}nav.menu button{height:40px;font-size:14px}footer{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.arch{cursor:pointer}
+.mk{position:absolute;pointer-events:auto}.mk *{pointer-events:auto}
+.mkl{left:19%;top:16%;width:62%;display:grid;gap:2cqw;justify-items:center}
+.mkl canvas{width:100%;height:auto;aspect-ratio:2/3;cursor:grab;touch-action:none;filter:drop-shadow(0 1cqw 2cqw rgba(40,20,8,.45))}
+.mkh{margin:0;font:700 2.6cqw/1.4 "Nanum Myeongjo",var(--ko);color:#4a3020;text-align:center}
+.mkr{left:12%;top:8%;width:76%;display:grid;gap:1.9cqw}
+.mkf{display:grid;grid-template-columns:15cqw 1fr;align-items:center;gap:2cqw;font:800 3.4cqw/1 "Nanum Myeongjo",var(--ko);color:#1c130d}
+.mkf input,.mkf select{min-width:0;height:7.2cqw;padding:0 2cqw;font:700 3.2cqw/1 "Nanum Myeongjo",var(--ko);color:#1c130d;background:rgba(255,248,232,.55);border:1px solid rgba(60,34,14,.5);border-radius:2px}
+.mkf input[type=file]{padding:1.4cqw 1cqw;font-size:2.7cqw}.mkf input[type=range]{padding:0;background:none;border:0;accent-color:#6a121c}
+.mkb{display:flex;gap:3cqw;justify-content:center;margin-top:1.5cqw}
+.mkb button{padding:2.4cqw 4.5cqw;font:400 3.8cqw/1 var(--ko);color:#f3e7cf;background:#3a1418;border:1.5px solid #6a121c;cursor:pointer}
+.mkb #mkreset{background:transparent;color:#1c130d;border-color:rgba(40,24,12,.6)}
+#list .mkh{font-size:3.2cqw}
 </style>
 </head>
 <body class="shut">
@@ -188,6 +316,14 @@ footer{position:fixed;inset:auto 0 0;height:58px;display:flex;align-items:center
 <button type="button" data-v="up"><svg viewBox="0 0 74 74" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="20" y="4" width="34" height="66" rx="6"/><path d="M27 14h20v34H27zM27 54h20v8H27z" fill="currentColor" fill-opacity=".22" stroke-width="1.200"/></svg>세로로 보기<span>한 쪽씩 크게<br>아래로 내려 보기</span></button>
 <button type="button" data-v="side"><svg viewBox="0 0 74 74" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="20" width="66" height="34" rx="6"/><path d="M14 27h23v20H14zM37 27h23v20H37z" fill="currentColor" fill-opacity=".22" stroke-width="1.200"/></svg>가로로 보기<span>휴대폰을 눕혀<br>양쪽 펼쳐 보기</span></button>
 </div></section>
+<div id="ed" role="dialog" aria-label="이미지 편집"><b>이미지 편집 모드</b><span id="edn">그림을 눌러 고르세요</span>
+<small>그림을 누른 뒤 아래 버튼으로 조절하세요.<br>키보드 방향키, 마우스 휠(확대)도 돼요.</small>
+<div class="pad"><span></span><button type="button" data-a="up" aria-label="위로">▲</button><span></span><button type="button" data-a="left" aria-label="왼쪽으로">◀</button><button type="button" data-a="mid" aria-label="가운데로">●</button><button type="button" data-a="right" aria-label="오른쪽으로">▶</button><span></span><button type="button" data-a="down" aria-label="아래로">▼</button><span></span></div>
+<small>틀 옮기기 (그림 전체 위치)</small><div class="row"><button type="button" data-a="fl">◀</button><button type="button" data-a="fu">▲</button><button type="button" data-a="fd">▼</button><button type="button" data-a="fr">▶</button></div><div class="row"><button type="button" data-a="zs+">확대 +</button><button type="button" data-a="zs-">확대 −</button></div>
+<div class="row"><button type="button" data-a="sc+">틀 크기 +</button><button type="button" data-a="sc-">틀 크기 −</button></div>
+<div class="row"><button type="button" data-a="reset">이 그림 원래대로</button></div>
+<div class="row"><button type="button" data-a="copy">수정값 복사</button><button type="button" data-a="off">편집 끄기</button></div>
+<textarea id="edo" readonly></textarea></div>
 <button id="view" type="button" aria-label="닫기"><img alt=""></button>
 <p class="sr" id="say" aria-live="polite"></p>
 
@@ -195,41 +331,47 @@ footer{position:fixed;inset:auto 0 0;height:58px;display:flex;align-items:center
 <template id="cvt"><div class="cv" lang="en"><b>BOOK II</b><strong>MIRRORLAND<span>SYNDROME</span></strong><i></i><img src="pl/hare.webp" alt="" draggable="false"></div></template>
 <!-- 책의 내용. section 하나가 한 쪽이고, .lines는 글이 들어갈 빈 줄, .plate는 제목이 들어갈 빈 칸입니다. -->
 <template id="pages">
-<section class="page fr"><div class="in"><h2 class="toch" lang="en">CONTENTS</h2><i class="rule" style="left:22%;top:18.5%;width:56%"></i><nav class="toc" aria-label="목차"><button type="button" data-go="2"><span>세계관</span><i></i><b>II</b></button><button type="button" data-go="4"><span>진영</span><i></i><b>III</b></button><button type="button" data-go="8"><span>인물</span><i></i><b>V</b></button><button type="button" data-go="16"><span>게임</span><i></i><b>IX</b></button><button type="button" data-go="20"><span>결말</span><i></i><b>XI</b></button></nav><div class="seal"><i style="--m:url(pl/p-k.png)"></i></div></div></section>
-<section class="page fr"><div class="in"><div class="ph eng " style="left:6%;top:12%;width:88cqw"><img src="pl/city.webp" alt="뒤집힌 도시와 보름달" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="lines" style="left:14%;top:66%;width:72%;height:21%"></div></div></section>
-<section class="page fr"><div class="in"><div class="plate" style="left:22%;top:10%;width:56%"></div><div class="ph eng " style="left:8%;top:24%;width:84cqw"><img src="pl/gears.webp" alt="톱니바퀴와 첨탑의 원더랜드" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="lines" style="left:14%;top:72%;width:72%;height:16%"></div></div></section>
-<section class="page fr"><div class="in"><div class="ph eng " style="left:6%;top:7%;width:88cqw"><img src="pl/castle.webp" alt="가시덩굴에 잠식된 폐성" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph eng " style="left:6%;top:49%;width:88cqw"><img src="pl/tea.webp" alt="아무도 없는 티파티 식탁" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
-<section class="page fr"><div class="in"><i class="st" style="left:36.5%;top:6.5%;width:27cqw;--m:url(ic/crimson-heart.svg);--c:#6a121c;opacity:0.94"></i><h2 class="fac">크림슨 하트<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Crimson Heart</span></h2><div class="ph arch" style="left:7.5%;top:43%;width:41cqw"><img src="art/c-heart.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:51.5%;top:43%;width:41cqw"><img src="art/c-rabbit.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
-<section class="page fr"><div class="in"><i class="st" style="left:36.5%;top:6.5%;width:27cqw;--m:url(ic/mad-tea-party.svg);--c:#21452f;opacity:0.94"></i><h2 class="fac">매드 티파티<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Mad Tea Party</span></h2><div class="ph arch" style="left:7.5%;top:43%;width:41cqw"><img src="art/c-hatter.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:51.5%;top:43%;width:41cqw"><img src="art/c-cheshire.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
-<section class="page fr"><div class="in"><i class="st" style="left:36.5%;top:6.5%;width:27cqw;--m:url(ic/blueveil.svg);--c:#1f3560;opacity:0.94"></i><h2 class="fac">블루베일<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Blueveil</span></h2><div class="ph arch" style="left:7.5%;top:43%;width:41cqw"><img src="art/c-bluemoth.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:51.5%;top:43%;width:41cqw"><img src="art/c-noel.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
-<section class="page fr"><div class="in"><i class="st" style="left:36.5%;top:6.5%;width:27cqw;--m:url(ic/silver-fang.svg);--c:#3d3e44;opacity:0.94"></i><h2 class="fac">실버팽<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Silver Fang</span></h2><div class="ph arch" style="left:7.5%;top:43%;width:41cqw"><img src="art/c-white.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:51.5%;top:43%;width:41cqw"><img src="art/c-jabberwock.jpg" alt="" draggable="false"><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
-<section class="page ch cl"><div class="ph art"><img src="art/c-heart.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:66%;top:7%;width:26cqw;--m:url(pl/w-heart.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:63%;top:30%;width:32%"></div><div class="lines" style="left:64%;top:39%;width:30%;height:40%"></div><i class="st" style="left:73%;top:84%;width:12cqw;--m:url(ic/crimson-heart.svg);--c:#6a121c;opacity:0.9"></i></div></section>
-<section class="page ch cr"><div class="ph art"><img src="art/c-rabbit.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:8%;top:7%;width:26cqw;--m:url(pl/w-rabbit.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:5%;top:30%;width:32%"></div><div class="lines" style="left:6%;top:39%;width:30%;height:40%"></div><i class="st" style="left:15%;top:84%;width:12cqw;--m:url(ic/crimson-heart.svg);--c:#6a121c;opacity:0.9"></i></div></section>
-<section class="page ch cl"><div class="ph art"><img src="art/c-hatter.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:66%;top:7%;width:26cqw;--m:url(pl/w-hatter.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:63%;top:30%;width:32%"></div><div class="lines" style="left:64%;top:39%;width:30%;height:40%"></div><i class="st" style="left:73%;top:84%;width:12cqw;--m:url(ic/mad-tea-party.svg);--c:#21452f;opacity:0.9"></i></div></section>
-<section class="page ch cr"><div class="ph art"><img src="art/c-cheshire.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:8%;top:7%;width:26cqw;--m:url(pl/w-cheshire.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:5%;top:30%;width:32%"></div><div class="lines" style="left:6%;top:39%;width:30%;height:40%"></div><i class="st" style="left:15%;top:84%;width:12cqw;--m:url(ic/mad-tea-party.svg);--c:#21452f;opacity:0.9"></i></div></section>
-<section class="page ch cl"><div class="ph art"><img src="art/c-bluemoth.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:66%;top:7%;width:26cqw;--m:url(pl/w-bluemoth.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:63%;top:30%;width:32%"></div><div class="lines" style="left:64%;top:39%;width:30%;height:40%"></div><i class="st" style="left:73%;top:84%;width:12cqw;--m:url(ic/blueveil.svg);--c:#1f3560;opacity:0.9"></i></div></section>
-<section class="page ch cr"><div class="ph art"><img src="art/c-noel.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:8%;top:7%;width:26cqw;--m:url(pl/w-noel.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:5%;top:30%;width:32%"></div><div class="lines" style="left:6%;top:39%;width:30%;height:40%"></div><i class="st" style="left:15%;top:84%;width:12cqw;--m:url(ic/blueveil.svg);--c:#1f3560;opacity:0.9"></i></div></section>
-<section class="page ch cl"><div class="ph art"><img src="art/c-white.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:66%;top:7%;width:26cqw;--m:url(pl/w-white.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:63%;top:30%;width:32%"></div><div class="lines" style="left:64%;top:39%;width:30%;height:40%"></div><i class="st" style="left:73%;top:84%;width:12cqw;--m:url(ic/silver-fang.svg);--c:#3d3e44;opacity:0.9"></i></div></section>
-<section class="page ch cr"><div class="ph art"><img src="art/c-jabberwock.jpg" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><i class="st" style="left:8%;top:7%;width:26cqw;--m:url(pl/w-jabberwock.png);--c:#1c130d;opacity:0.95"></i><div class="plate" style="left:5%;top:30%;width:32%"></div><div class="lines" style="left:6%;top:39%;width:30%;height:40%"></div><i class="st" style="left:15%;top:84%;width:12cqw;--m:url(ic/silver-fang.svg);--c:#3d3e44;opacity:0.9"></i></div></section>
-<section class="page fr"><div class="in"><div class="plate" style="left:22%;top:10%;width:56%"></div><div class="ph eng " style="left:5%;top:23%;width:90cqw"><img src="pl/chess.webp" alt="보름달 아래의 체스판" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="lines" style="left:14%;top:74%;width:72%;height:14%"></div></div></section>
-<section class="page fr"><div class="in"><div class="men"><div><i style="--m:url(pl/p-p.png)"></i></div><div><i style="--m:url(pl/p-n.png)"></i></div><div><i style="--m:url(pl/p-b.png)"></i></div><div><i style="--m:url(pl/p-r.png)"></i></div><div><i style="--m:url(pl/p-q.png)"></i></div><div><i style="--m:url(pl/p-k.png)"></i></div></div></div></section>
-<section class="page sp"><div class="ph eng span"><img src="pl/keep.webp" alt="홀로 온전한 백색 성" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="lines" style="left:14%;top:84%;width:72%;height:8%"></div></div></section>
-<section class="page sp"><div class="ph eng span"><img src="pl/keep.webp" alt="" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="lines" style="left:14%;top:84%;width:72%;height:8%"></div></div></section>
-<section class="page fr"><div class="in"><div class="plate" style="left:22%;top:10%;width:56%"></div><div class="ph eng " style="left:5%;top:23%;width:90cqw"><img src="pl/mirror.webp" alt="깨진 거울" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="lines" style="left:14%;top:74%;width:72%;height:14%"></div></div></section>
-<section class="page fr"><div class="in"><div class="ends"><div><b>I</b></div><div><b>II</b></div><div><b>III</b></div></div></div></section>
-<section class="page fr"><div class="in"><div class="ph eng " style="left:6%;top:12%;width:88cqw"><img src="pl/clock.webp" alt="시간이 멈춘 시계탑" draggable="false"><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="lines" style="left:14%;top:66%;width:72%;height:21%"></div></div></section>
-<section class="page fr"><div class="in"><div class="lines" style="left:14%;top:11%;width:72%;height:56%"></div><i class="rule" style="left:18%;top:71%;width:64%"></i><i class="st" style="left:15.0%;top:78%;width:14cqw;--m:url(ic/crimson-heart.svg);--c:#6a121c;opacity:0.92"></i><i class="st" style="left:33.5%;top:78%;width:14cqw;--m:url(ic/mad-tea-party.svg);--c:#21452f;opacity:0.92"></i><i class="st" style="left:52.0%;top:78%;width:14cqw;--m:url(ic/blueveil.svg);--c:#1f3560;opacity:0.92"></i><i class="st" style="left:70.5%;top:78%;width:14cqw;--m:url(ic/silver-fang.svg);--c:#3d3e44;opacity:0.92"></i></div></section>
+<section class="page fr"><div class="in"><h2 class="toch" lang="en">CONTENTS</h2><i class="rule" style="left:22%;top:18.5%;width:56%"></i><nav class="toc" aria-label="목차"><button type="button" data-go="2"><span>세계관</span><i></i><b>II</b></button><button type="button" data-go="6"><span>진영</span><i></i><b>IV</b></button><button type="button" data-go="10"><span>인물</span><i></i><b>VI</b></button><button type="button" data-go="18"><span>관계도</span><i></i><b>X</b></button><button type="button" data-go="20"><span>지도</span><i></i><b>XI</b></button><button type="button" data-go="22"><span>게임</span><i></i><b>XII</b></button></nav></div></section>
+<section class="page fr"><div class="in"><div class="tale ttl sm" style="left:12%;top:8%;width:76%"><p class="end"><b data-t="이전 이야기">이전 이야기</b></p></div><div class="tale" style="left:14%;top:24%;width:72%;font-size:3.9cqw;text-align:center"><p>장미와 시계탑, 그리고 끝나지 않는 티파티.</p><p>이 거울이 뒤집히기 전, 원더랜드의 이야기가 먼저 있었다.</p></div><div class="seal" style="top:50%"><i style="--m:url(pl/p-k.png)"></i></div><a class="prev1 big" href="https://share.crack.wrtn.ai/5qg349q" target="_blank" rel="noopener"><small>이전 이야기</small><b>원더랜드 증후군</b><span>1부 보러 가기 →</span></a></div></section>
+<section class="page fr"><div class="in"><div class="tale ttl" style="left:12%;top:7.500%;width:76%"><p class="end"><b data-t="원더랜드">원더랜드</b></p></div><div class="ph eng old" style="left:11%;top:17%;width:78cqw"><span class="crop"><img src="pl/wonder.webp" alt="장미와 시계탑의 원더랜드" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="tale" style="left:12%;top:53.300%;width:76%"><p>옛날 옛적, 거울 저편에 원더랜드라는 나라가 있었다.</p><p>붉은 장미가 만발한 궁전에서는 하트의 왕이 나라를 다스렸고, 톱니바퀴는 쉼 없이 돌며 하얀 증기를 피워 올렸다.</p><p>모자 장수의 티파티에서는 웃음소리가 그치지 않았고, 시계탑의 종은 언제나 제때 울렸다.</p><p>현실 세계에서 굴러떨어진 한 이방인은 돌아갈 문을 두고도 끝내 원더랜드에 남았다.</p><p class="hit">그리하여 그들은 오래오래 행복하게 살았다.</p></div></div></section>
+<section class="page fr"><div class="in"><div class="tale ttl" style="left:12%;top:7.500%;width:76%"><p class="end"><b data-t="미러랜드">미러랜드</b></p></div><div class="ph eng mul" style="left:11%;top:17%;width:78cqw"><span class="crop"><img src="pl/inverted.webp" alt="빛이 빠져나간 미러랜드" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="tale" style="left:12%;top:53.300%;width:76%"><p>거울 이편에도 나라가 하나 있었다.</p><p>주인을 잃은 왕좌는 가시덩굴에 뒤덮인 채 버려졌고, 녹슨 톱니바퀴는 하얀 증기 대신 잿빛 먼지만 토해 냈다.</p><p>웃음소리가 그친 거리에서는 밤마다 누군가 죽어 나갔고, 죽은 이의 이름을 묻는 자는 아무도 없었다.</p><p>해는 두 번 다시 뜨지 않았고, 시계탑의 바늘은 멈춘 채 움직이지 않았다.</p><p class="hit">하지만…… 봉인된 거울 속에서, 누군가 깨어나려 하고 있었다.</p></div></div></section>
+<section class="page fr"><div class="in"><div class="ph eng tall old" style="left:9.5%;top:10%;width:81cqw"><span class="crop"><img src="pl/flip.webp" alt="거꾸로 쏟아지는 찻잔과 깨진 거울" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page fr"><div class="in"><div class="tale ttl sm" style="left:12%;top:8%;width:76%"><p class="end"><b data-t="백왕의 포고문">백왕의 포고문</b></p></div><div class="info decree" style="left:12%;top:19.5%;width:76%"><p class="to">미러랜드의 모든 체스말에게 고한다.</p><ol><li><em lang="en">I</em><span>평소에는 누구도 죽이지 마라. 어긴 자는 모두의 사냥감이 된다.</span></li><li><em lang="en">II</em><span>보름달이 뜨면 게임이 시작된다. 사흘 동안 싸워라.</span></li><li><em lang="en">III</em><span>게임이 끝나면 사흘 동안 쉬어라. 그동안 칼을 뽑는 자는 용서치 않는다.</span></li><li><em lang="en">IV</em><span>진 자에게는 벌을 내린다. 결과는 라디오로 모두에게 알린다.</span></li><li><em lang="en">V</em><span>이곳을 나갈 길은 단 하나. 마지막 킹의 밤에서 이기는 것뿐이다.</span></li><li><em lang="en">VI</em><span>그리고 그 밤에 살아남는 것은, 단 한 명뿐이다.</span></li></ol><p class="sign">백색 성의 왕, 화이트</p></div></div></section>
+<section class="page fr"><div class="in"><i class="st" style="left:38.5%;top:8%;width:23cqw;--m:url(ic/crimson-heart.svg);--c:#6a121c;opacity:0.94"></i><h2 class="fac">크림슨 하트<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Crimson Heart</span></h2><div class="ph arch" style="left:10%;top:46%;width:37cqw"><span class="crop"><img src="pl/face-heart.jpg" data-full="art/c-heart.jpg" alt="" draggable="false"></span><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:53%;top:46%;width:37cqw"><span class="crop"><img src="pl/face-rabbit.jpg" data-full="art/c-rabbit.jpg" alt="" draggable="false"></span><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page fr"><div class="in"><i class="st" style="left:38.5%;top:8%;width:23cqw;--m:url(ic/mad-tea-party.svg);--c:#21452f;opacity:0.94"></i><h2 class="fac">매드 티파티<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Mad Tea Party</span></h2><div class="ph arch" style="left:10%;top:46%;width:37cqw"><span class="crop"><img src="pl/face-hatter.jpg" data-full="art/c-hatter.jpg" alt="" draggable="false"></span><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:53%;top:46%;width:37cqw"><span class="crop"><img src="pl/face-cheshire.jpg" data-full="art/c-cheshire.jpg" alt="" draggable="false"></span><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page fr"><div class="in"><i class="st" style="left:38.5%;top:8%;width:23cqw;--m:url(ic/blueveil.svg);--c:#1f3560;opacity:0.94"></i><h2 class="fac">블루베일<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Blueveil</span></h2><div class="ph arch" style="left:10%;top:46%;width:37cqw"><span class="crop"><img src="pl/face-bluemoth.jpg" data-full="art/c-bluemoth.jpg" alt="" draggable="false"></span><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:53%;top:46%;width:37cqw"><span class="crop"><img src="pl/face-noel.jpg" data-full="art/c-noel.jpg" alt="" draggable="false"></span><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page fr"><div class="in"><i class="st" style="left:38.5%;top:8%;width:23cqw;--m:url(ic/silver-fang.svg);--c:#3d3e44;opacity:0.94"></i><h2 class="fac">실버팽<svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><span lang="en">Silver Fang</span></h2><div class="ph arch" style="left:10%;top:46%;width:37cqw"><span class="crop"><img src="pl/face-white.jpg" data-full="art/c-white.jpg" alt="" draggable="false"></span><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="ph arch" style="left:53%;top:46%;width:37cqw"><span class="crop"><img src="pl/face-jabberwock.jpg" data-full="art/c-jabberwock.jpg" alt="" draggable="false"></span><svg viewBox="0 0 100 168" aria-hidden="true"><path d="M3 165V62Q5 26 50 3Q95 26 97 62V165Z"/><path d="M8 160V64Q10 33 50 12Q90 33 92 64V160Z"/></svg><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page ch cl"><div class="ph art"><span class="crop"><img src="art/c-heart.jpg" alt="" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="prof" style="left:63%;top:9.500%;width:31%;--fc:#86101e"><h3 style="font-size:8.6cqw">하트<span lang="en">HEART</span></h3><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><p class="tag">“내 왕좌가 탐나? 그럼 빼앗아 보든가.”</p><dl><dt>진영</dt><dd>크림슨 하트</dd><dt>직위</dt><dd>크림슨 하트 군주</dd><dt>나이</dt><dd>35세 · 192cm</dd><dt>성격</dt><dd><span class=kw><i>젠틀함</i><i>여유로움</i><i>집착</i><i>독점욕</i></span></dd><dt>주무기</dt><dd>가시 채찍</dd></dl><h4><span>이능력</span></h4><p class="ab"><b>크림슨 그립</b>기계도 맨손으로 부수는 괴력</p><p class="ab"><b>장미의 위압</b>붉은 장미 향으로 상대를 끌어들인다</p></div></div></section>
+<section class="page ch cr"><div class="ph art"><span class="crop"><img src="art/c-rabbit.jpg" alt="" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="prof" style="left:7%;top:9.500%;width:31%;--fc:#b5202e"><h3 style="font-size:8.6cqw">래빗<span lang="en">RABBIT</span></h3><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><p class="tag">“폐성도 성이에요! 규칙은 지켜야죠…!”</p><dl><dt>진영</dt><dd>크림슨 하트</dd><dt>직위</dt><dd>크림슨 하트 집행관</dd><dt>나이</dt><dd>28세 · 160cm</dd><dt>성격</dt><dd><span class=kw><i>성실함</i><i>책임감</i><i>규칙 집착</i><i>순진함</i></span></dd><dt>주무기</dt><dd>시계 사슬</dd></dl><h4><span>이능력</span></h4><p class="ab"><b>크로노 클록</b>시간을 멈추거나 되감는다</p><p class="ab"><b>규칙 집행</b>규칙을 어긴 상대를 구속한다</p></div></div></section>
+<section class="page ch cl"><div class="ph art"><span class="crop"><img src="art/c-hatter.jpg" alt="" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="prof" style="left:63%;top:9.500%;width:31%;--fc:#1d6a3c"><h3 style="font-size:6.4cqw">매드해터<span lang="en">MAD HATTER</span></h3><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><p class="tag">“뒤집힌 세상엔 뒤집힌 찻잔이 어울리죠~”</p><dl><dt>진영</dt><dd>매드 티파티</dd><dt>직위</dt><dd>매드 티파티 호스트</dd><dt>나이</dt><dd>27세 · 186cm</dd><dt>성격</dt><dd><span class=kw><i>자유 분방</i><i>장난기</i><i>광기</i><i>바보미</i></span></dd><dt>주무기</dt><dd>지팡이 총</dd></dl><h4><span>이능력</span></h4><p class="ab"><b>끝없는 티타임</b>공간과 시간을 비틀어 가둔다</p><p class="ab"><b>광기의 찻잔</b>환각을 부르는 연기와 약물</p></div></div></section>
+<section class="page ch cr"><div class="ph art"><span class="crop"><img src="art/c-cheshire.jpg" alt="" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="prof" style="left:7%;top:9.500%;width:31%;--fc:#6b2c93"><h3 style="font-size:8.6cqw">체셔<span lang="en">CHESHIRE</span></h3><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><p class="tag">“거울 속에서 웃는 건 나야, 아니면 너야?”</p><dl><dt>진영</dt><dd>매드 티파티</dd><dt>직위</dt><dd>정보 브로커</dd><dt>나이</dt><dd>24세 · 180cm</dd><dt>성격</dt><dd><span class=kw><i>능글</i><i>교활함</i><i>장난기</i><i>변덕</i></span></dd><dt>주무기</dt><dd>발톱 장갑</dd></dl><h4><span>이능력</span></h4><p class="ab"><b>그림자 도약</b>그림자와 그림자 사이를 건너뛴다</p><p class="ab"><b>거짓 간파</b>거짓과 숨긴 비밀을 읽어 낸다</p></div></div></section>
+<section class="page ch cl"><div class="ph art"><span class="crop"><img src="art/c-bluemoth.jpg" alt="" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="prof" style="left:63%;top:9.500%;width:31%;--fc:#1d3c8f"><h3 style="font-size:6.4cqw">블루모스<span lang="en">BLUE MOTH</span></h3><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><p class="tag">“거울에 금이 갔네요… 꿈은 여기까지예요”</p><dl><dt>진영</dt><dd>블루베일</dd><dt>직위</dt><dd>블루베일 예언자</dd><dt>나이</dt><dd>?? · 188cm</dd><dt>성격</dt><dd><span class=kw><i>나른함</i><i>계략적</i><i>소유욕</i><i>컨프</i></span></dd><dt>주무기</dt><dd>푸른 랜턴</dd></dl><h4><span>이능력</span></h4><p class="ab"><b>꿈 건너기</b>남의 꿈과 기억 속을 오간다</p><p class="ab"><b>푸른 연기</b>환각을 피우는 푸른 연기</p></div></div></section>
+<section class="page ch cr"><div class="ph art"><span class="crop"><img src="art/c-noel.jpg" alt="" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="prof" style="left:7%;top:9.500%;width:31%;--fc:#1a7ca6"><h3 style="font-size:8.6cqw">노엘<span lang="en">NOEL</span></h3><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><p class="tag">“거울 따위 다시 깨면 그만이야.”</p><dl><dt>진영</dt><dd>블루베일</dd><dt>직위</dt><dd>1대 앨리스</dd><dt>나이</dt><dd>20세 · 172cm</dd><dt>성격</dt><dd><span class=kw><i>까칠함</i><i>경계심</i><i>무뚝뚝</i><i>싸가지</i></span></dd><dt>주무기</dt><dd>보팔 소드</dd></dl><h4><span>이능력</span></h4><p class="ab"><b>길잡이</b>숨은 길과 문을 찾아낸다</p><p class="ab"><b>왜곡 내성</b>환각과 시간 왜곡이 통하지 않는다</p></div></div></section>
+<section class="page ch cl"><div class="ph art"><span class="crop"><img src="art/c-white.jpg" alt="" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="prof" style="left:63%;top:9.500%;width:31%;--fc:#676b75"><h3 style="font-size:7.6cqw">화이트<span lang="en">WHITE</span></h3><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><p class="tag">“훔친 왕좌에 앉아 왕 행세라. 가소롭군.”</p><dl><dt>진영</dt><dd>실버팽</dd><dt>직위</dt><dd>실버팽 지배자</dd><dt>나이</dt><dd>외형 32세 · 190cm</dd><dt>성격</dt><dd><span class=kw><i>오만함</i><i>지배욕</i><i>권력욕</i><i>잔혹함</i></span></dd><dt>주무기</dt><dd>장검</dd></dl><h4><span>이능력</span></h4><p class="ab"><b>백왕의 명령</b>말 한마디로 상대를 멈춰 세운다</p><p class="ab"><b>백장미의 검</b>벤 상대의 능력을 단시간 동안 봉인한다</p></div></div></section>
+<section class="page ch cr"><div class="ph art"><span class="crop"><img src="art/c-jabberwock.jpg" alt="" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="prof" style="left:7%;top:9.500%;width:31%;--fc:#b2367a"><h3 style="font-size:6.4cqw">재버워크<span lang="en">JABBERWOCK</span></h3><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg><p class="tag">“달이 찼다… 사냥 시작이군.”</p><dl><dt>진영</dt><dd>실버팽</dd><dt>직위</dt><dd>실버팽 사냥개</dd><dt>나이</dt><dd>?? · 196cm</dd><dt>성격</dt><dd><span class=kw><i>과묵함</i><i>충직함</i><i>대형견</i><i>질투</i></span></dd><dt>주무기</dt><dd>처형 도끼</dd></dl><h4><span>이능력</span></h4><p class="ab"><b>괴물화</b>보름달 아래 용으로 변한다</p><p class="ab"><b>눈먼 사냥</b>소리와 냄새만으로 사냥감을 쫓는다</p></div></div></section>
+<section class="page sp relp"><div class="ph eng span"><span class="crop"><img src="pl/rel.webp" data-full="pl/rel-full.webp" alt="인물 관계도" draggable="false"></span><div class="ph rf" style="left:8.125%;top:19.00%"><span class="crop"><img src="pl/rf-heart.jpg" alt="하트 얼굴" draggable="false"></span></div><div class="ph rf" style="left:40.625%;top:19.00%"><span class="crop"><img src="pl/rf-rabbit.jpg" alt="래빗 얼굴" draggable="false"></span></div><div class="ph rf" style="left:59.375%;top:19.00%"><span class="crop"><img src="pl/rf-jabberwock.jpg" alt="재버워크 얼굴" draggable="false"></span></div><div class="ph rf" style="left:91.875%;top:19.00%"><span class="crop"><img src="pl/rf-white.jpg" alt="화이트 얼굴" draggable="false"></span></div><div class="ph rf" style="left:8.125%;top:80.00%"><span class="crop"><img src="pl/rf-hatter.jpg" alt="매드해터 얼굴" draggable="false"></span></div><div class="ph rf" style="left:40.625%;top:80.00%"><span class="crop"><img src="pl/rf-cheshire.jpg" alt="체셔 얼굴" draggable="false"></span></div><div class="ph rf" style="left:59.375%;top:80.00%"><span class="crop"><img src="pl/rf-noel.jpg" alt="노엘 얼굴" draggable="false"></span></div><div class="ph rf" style="left:91.875%;top:80.00%"><span class="crop"><img src="pl/rf-bluemoth.jpg" alt="블루모스 얼굴" draggable="false"></span></div><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="info mapcap" style="left:12%;top:85%;width:76%"><p>여덟 체스말의 관계</p></div><div class="ph eng relm" style="aspect-ratio:1000/1350"><span class="crop"><img src="pl/rel-m1.webp" data-full="pl/rel-full.webp" alt="인물 관계도" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page sp relp"><div class="ph eng span"><span class="crop"><img src="pl/rel.webp" data-full="pl/rel-full.webp" alt="" draggable="false"></span><div class="ph rf" style="left:8.125%;top:19.00%"><span class="crop"><img src="pl/rf-heart.jpg" alt="하트 얼굴" draggable="false"></span></div><div class="ph rf" style="left:40.625%;top:19.00%"><span class="crop"><img src="pl/rf-rabbit.jpg" alt="래빗 얼굴" draggable="false"></span></div><div class="ph rf" style="left:59.375%;top:19.00%"><span class="crop"><img src="pl/rf-jabberwock.jpg" alt="재버워크 얼굴" draggable="false"></span></div><div class="ph rf" style="left:91.875%;top:19.00%"><span class="crop"><img src="pl/rf-white.jpg" alt="화이트 얼굴" draggable="false"></span></div><div class="ph rf" style="left:8.125%;top:80.00%"><span class="crop"><img src="pl/rf-hatter.jpg" alt="매드해터 얼굴" draggable="false"></span></div><div class="ph rf" style="left:40.625%;top:80.00%"><span class="crop"><img src="pl/rf-cheshire.jpg" alt="체셔 얼굴" draggable="false"></span></div><div class="ph rf" style="left:59.375%;top:80.00%"><span class="crop"><img src="pl/rf-noel.jpg" alt="노엘 얼굴" draggable="false"></span></div><div class="ph rf" style="left:91.875%;top:80.00%"><span class="crop"><img src="pl/rf-bluemoth.jpg" alt="블루모스 얼굴" draggable="false"></span></div><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="info mapcap" style="left:12%;top:85%;width:76%"><p>붉은 점선은 적대, 검은 실선은 같은 편이다</p></div><div class="ph eng relm" style="aspect-ratio:1000/1350"><span class="crop"><img src="pl/rel-m2.webp" data-full="pl/rel-full.webp" alt="인물 관계도 아래" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div></div></section>
+<section class="page sp mapp"><div class="ph eng span"><span class="crop"><img src="pl/map.webp" alt="미러랜드 지도" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="info mapcap" style="left:12%;top:85%;width:76%"><p>미러랜드 전도 · 네 구역과 백왕의 성</p></div></div></section>
+<section class="page sp mapp"><div class="ph eng span"><span class="crop"><img src="pl/map.webp" alt="" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="in"><div class="info mapcap" style="left:12%;top:85%;width:76%"><p>모든 길은 가운데 백왕의 성으로 이어진다</p></div><div class="info maplg"><p class="h">미러랜드의 다섯 장소</p><dl><dt>가시덩굴 폐성</dt><dd>크림슨 하트의 거처. 가시덩굴에 잠식된 옛 궁전</dd><dt>텅 빈 서커스 천막</dt><dd>매드 티파티의 거처. 관객 없는 공연이 반복된다</dd><dt>시간이 멈춘 성당</dt><dd>블루베일의 거처. 시계탑의 바늘이 멈춰 있다</dd><dt>루시드</dt><dd>범죄자와 괴물이 떠도는 폐허 거리</dd><dt>백왕의 성</dt><dd>실버팽의 거처. 도시에서 유일하게 온전한 곳</dd></dl></div></div></section>
+<section class="page fr"><div class="in"><div class="tale ttl sm" style="left:12%;top:8%;width:76%"><p class="end"><b data-t="체스 게임">체스 게임</b></p></div><div class="ph eng " style="left:5%;top:21%;width:90cqw"><span class="crop"><img src="pl/chess.webp" alt="보름달 아래의 체스판" draggable="false"></span><button type="button" class="zm" aria-label="그림 크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.500 14.500L20 20M10 7.400v5.200M7.400 10h5.200"/></svg></button></div><div class="info" style="left:17%;top:70%;width:66%;font-size:3.3cqw;text-align:center"><p>보름달이 뜨면 화이트가 라디오로 체스 게임을 알린다. 게임은 사흘 동안 이어지고, 우승은 단 한 팀뿐이다. 진 팀에게는 벌칙이 기다린다.</p></div></div></section>
+<section class="page fr"><div class="in"><div class="men gm"><div><i style="--m:url(pl/p-p.png)"></i><p><b>폰의 밤</b><span>보물찾기</span></p></div><div><i style="--m:url(pl/p-n.png)"></i><p><b>나이트의 밤</b><span>술래잡기</span></p></div><div><i style="--m:url(pl/p-b.png)"></i><p><b>비숍의 밤</b><span>고해성사</span></p></div><div><i style="--m:url(pl/p-r.png)"></i><p><b>룩의 밤</b><span>방탈출</span></p></div><div><i style="--m:url(pl/p-q.png)"></i><p><b>퀸의 밤</b><span>가면무도회</span></p></div><div><i style="--m:url(pl/p-k.png)"></i><p><b>킹의 밤</b><span>데스게임</span></p></div></div></div></section>
+<section class="page fr"><div class="in"><div class="info games" style="left:17%;top:12%;width:66%"><section class="gcard"><h5><i style="--m:url(pl/p-p.png)"></i>폰의 밤<em>보물찾기</em></h5><dl><dt>장소</dt><dd>텅 빈 서커스 천막</dd><dt>규칙</dt><dd>종이가 열두 번 울리기 전에 숨겨진 폰을 찾는다</dd></dl></section><section class="gcard"><h5><i style="--m:url(pl/p-n.png)"></i>나이트의 밤<em>술래잡기</em></h5><dl><dt>장소</dt><dd>루시드 폐허 거리</dd><dt>규칙</dt><dd>사냥꾼과 사냥감으로 나뉜다. 잡히면 하루 동안 잡은 사람의 말을 듣는다</dd></dl></section><section class="gcard"><h5><i style="--m:url(pl/p-b.png)"></i>비숍의 밤<em>고해성사</em></h5><dl><dt>장소</dt><dd>시간이 멈춘 성당</dd><dt>규칙</dt><dd>비밀을 고백할 때마다 촛불이 켜지고, 다 켜지면 문이 열린다. 먼저 나간 팀이 이긴다</dd></dl></section></div></div></section>
+<section class="page fr"><div class="in"><div class="info games" style="left:17%;top:12%;width:66%"><section class="gcard"><h5><i style="--m:url(pl/p-r.png)"></i>룩의 밤<em>방탈출</em></h5><dl><dt>장소</dt><dd>가시덩굴 폐성</dd><dt>규칙</dt><dd>둘씩 폐성에 갇힌다. 방마다 한 사람의 과거가 재현된다</dd></dl></section><section class="gcard"><h5><i style="--m:url(pl/p-q.png)"></i>퀸의 밤<em>가면무도회</em></h5><dl><dt>장소</dt><dd>뒤집힌 티파티장</dd><dt>규칙</dt><dd>마지막 종이 울릴 때까지 파트너의 손을 놓지 않으면 이긴다</dd></dl></section><section class="gcard"><h5><i style="--m:url(pl/p-k.png)"></i>킹의 밤<em>데스게임</em></h5><dl><dt>장소</dt><dd>백색 성 왕좌의 방</dd><dt>규칙</dt><dd>왕좌를 건 진짜 데스게임. 마지막에 단 한 번 열린다</dd></dl></section></div></div></section>
+<section class="page fr"><div class="in"><div class="tale ttl sm" style="left:12%;top:8%;width:76%"><p class="end"><b data-t="초대장">초대장</b></p></div><div class="tale" style="left:12%;top:24%;width:76%;font-size:4.2cqw;line-height:1.75"><p>문양 없는 그대에게.</p><p>보름달이 차오르면 체스판이 열린다. 여덟 개의 체스말이 그대를 기다리고 있다.</p><p>왕좌를 지킬 것인가, 빼앗을 것인가. 아니면 이 거울 밖으로 걸어 나갈 것인가.</p><p>선택은 그대의 몫이다.</p></div><div class="info decree" style="left:12%;top:72%;width:76%"><p class="sign">백색 성의 왕, 화이트</p></div></div></section>
+<section class="page fr"><div class="in"><div class="cta"><div class="seal"><i style="--m:url(pl/p-k.png)"></i></div><p class="q">게임에 참여하겠습니까?</p><div class="yn"><a class="yes" href="https://share.crack.wrtn.ai/wmnysdp" target="_blank" rel="noopener">예</a><button type="button" class="no">아니오</button></div><p class="nomsg">…거절은 받지 않는다.</p></div></div></section>
 </template>
-<script src="page-flip.js"></script>
+<script src="turn.js"></script>
 <script>
 {
 // 메뉴와 색인: page는 그 칸이 시작되는 쪽(0부터)
 const TABS=[
  {page:0, name:'세계관',color:'#4a4f5c'},
- {page:4, name:'진영',color:'#7a1c24'},
- {page:8, name:'인물',color:'#23486b'},
- {page:16,name:'게임',color:'#35573a'},
- {page:20,name:'결말',color:'#5a3263'}];
+ {page:6, name:'진영',color:'#7a1c24'},
+ {page:10,name:'인물',color:'#23486b'},
+ {page:18,name:'관계도',color:'#5a3263'},
+ {page:20,name:'지도',color:'#6b5a3a'},
+ {page:22,name:'게임',color:'#35573a'},
+ {page:999,url:'card.html',name:'네임카드',color:'#6a4a2a'}];
 const R=1240/900,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 let swiped=false,shut=true,busy=false,want=null,pf=null,cur=0,key='',side=false,up=false,view0='';
@@ -237,16 +379,16 @@ try{view0=localStorage.getItem('mirrorland-view')||''}catch{}
 $('#menu').innerHTML=TABS.map(t=>`<button type="button">${t.name}</button>`).join('');
 $('#tabs').innerHTML=TABS.map((t,i)=>`<button type="button" style="--i:${i};--c:${t.color}">${t.name}</button>`).join('');
 const N=$('#pages').content.querySelectorAll('.page').length;
-const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI'];
 $('#moons').innerHTML=Array.from({length:N/2},(_,i)=>`<button type="button" aria-label="${i+1}번째 펼침면">${ROM[i]}</button>`).join('');
 $('#under').innerHTML=[6,5,4,3,2,1].map(k=>`<div class="sheet L" data-k="${k}" style="--d:${[0,.22,.05,.3,.12,.36,.2][k]}"></div><div class="sheet R" data-k="${k}" style="--d:${[0,.22,.05,.3,.12,.36,.2][k]}"></div>`).join('');
 const menu=$$('#menu button'),tabs=$$('#tabs button'),moons=$$('#moons button');
 function fit(){
   const iw=innerWidth,ih=innerHeight,tall=iw<700&&ih>iw;side=tall&&view0==='side';up=tall&&!side;
   const W=side?ih:iw,H=side?iw:ih,short=ih<=480;
-  const top=side?0:tall?92:short?40:64,bot=side?0:tall?120:short?4:58;
+  const top=side?0:tall?92:short?40:60,bot=side?0:tall?120:short?4:56;
   const tw=Math.max(24,Math.min(60,W*.042)),gut=side||tall||short?10:54;
-  const pw=Math.floor(Math.min((W-2*(tw+gut+10))/2,(H-top-bot)*(side?.86:.865)/R));
+  const pw=Math.floor(Math.min((W-2*(tw+gut+10))/2,(H-top-bot)*(side?.86:tall?.865:.93)/R));
   return {tall,tw,pw,ph:Math.round(pw*R),cy:side?ih/2:top+(ih-top-bot)/2-(tall?10:2)};
 }
 const on=(a,i)=>a.forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
@@ -263,25 +405,25 @@ const SRC=[...$('#pages').content.querySelectorAll('.page')];
 const face=()=>$('#cvt').content.cloneNode(true);
 $('#cover .front-face').append(face());
 function list(dir){const l=$('#list');if(shut){const b=document.createElement('button');b.type='button';b.className='cover';b.setAttribute('aria-label','책 펼치기');b.append(face());l.replaceChildren(b);return}l.classList.toggle('back',dir<0);l.replaceChildren(...[cur-cur%2,cur-cur%2+1].map(i=>{const p=SRC[i].cloneNode(true);p.classList.add(i%2?'odd':'even','p'+(i%3+1));return p}));l.scrollTop=0}
-const jump=p=>{p=Math.max(0,Math.min(N-2,p));if(p===cur)return;const d=p-cur;cur=p;list(d);marks(cur)};
+const jump=p=>{p=Math.max(0,Math.min(N-2,p));if(p===cur)return;const d=p-cur;cur=p;sfx('page');list(d);marks(cur)};
 const cls=document.body.classList,wait=ms=>new Promise(r=>setTimeout(r,calm.matches?0:ms));
 // 덮인 책 펼치기와 다시 덮기
 async function open(p){
   if(!shut||busy)return;
   if(document.body.classList.contains('tall')&&!view0){want=p??0;$('#ask').classList.add('on');return}
   busy=true;shut=false;if(p){cur=p;pf.turnToPage(p)}
-  if(up){cls.remove('shut');list(1);marks(cur);busy=false;return}
-  cls.add('opening');cls.remove('shut');marks(cur);
+  if(up){sfx('page');cls.remove('shut');list(1);marks(cur);busy=false;return}
+  sfx('cover');cls.add('opening');cls.remove('shut');marks(cur);
   await wait(1500);cls.add('fading');cls.remove('opening');await wait(380);cls.remove('fading');busy=false;
 }
 async function close(){
   if(shut||busy)return;busy=true;shut=true;
-  if(up){cls.add('shut');list(-1);marks(cur);busy=false;return}
-  cls.add('opening');await wait(40);cls.add('closing','shut');cls.remove('opening');marks(cur);
+  if(up){sfx('page');cls.add('shut');list(-1);marks(cur);busy=false;return}
+  cls.add('opening');sfx("cover");await wait(40);cls.add('closing','shut');cls.remove('opening');marks(cur);
   await wait(1500);cls.remove('closing');busy=false;
 }
-const next=()=>shut?open():idle()&&(up?jump(cur+2):pf.flipNext('bottom')),prev=()=>idle()&&(cur<=0?close():up?jump(cur-2):pf.flipPrev('bottom'));
-const go=p=>{if(shut)return open(p);if(!idle())return;if(up)jump(p);else if(p!==pf.getCurrentPageIndex())pf.flip(p,'bottom')};
+const next=()=>shut?open():idle()&&(up?jump(cur+2):pf.flipNext()),prev=()=>idle()&&(cur<=0?close():up?jump(cur-2):pf.flipPrev());
+const go=p=>{if(shut)return open(p);if(!idle())return;if(up)jump(p);else if(p!==pf.getCurrentPageIndex())pf.flip(p)};
 function build(){
   const f=fit(),k=[side,up,f.pw,f.tw].join();
   document.body.classList.toggle('tall',f.tall);document.body.classList.toggle('side',side);document.body.classList.toggle('up',up);
@@ -295,27 +437,27 @@ function build(){
   const pages=[...book.querySelectorAll('.page')];
   pages.forEach((p,i)=>p.classList.add(i%2?'odd':'even','p'+(i%3+1)));
   for(const [a,b] of [['--w',f.pw*2],['--h',f.ph],['--tw',f.tw]])root.style.setProperty(a,b+'px');
-  pf=new St.PageFlip(book,{width:f.pw,height:f.ph,size:'fixed',minWidth:20,usePortrait:false,showCover:false,drawShadow:true,maxShadowOpacity:.5,
-    flippingTime:calm.matches?1:1000,startZIndex:1,startPage:cur-cur%2,autoSize:false,mobileScrollSupport:false,swipeDistance:24,showPageCorners:false,useMouseEvents:!side});
+  pf=new Turn(book,{width:f.pw,height:f.ph,time:calm.matches?1:900,startPage:cur-cur%2});
   pf.loadFromHTML(pages);
   pf.on('flip',e=>{cur=e.data;marks(cur)});
+  pf.on('changeState',e=>{if(e.data==='flipping')sfx('page')});
   if(up)list(1);else $('#list').replaceChildren();
   marks(cur);
 }
-const pick=v=>{view0=v;try{localStorage.setItem('mirrorland-view',v)}catch{}build();const a=$('#ask');if(a.classList.contains('on')){a.classList.remove('on');open(want)}};
+const pick=v=>{view0=v;try{localStorage.setItem('mirrorland-view',v)}catch{}build();const a=$('#ask');if(a.classList.contains('on')){a.classList.remove('on');if(want!=null)open(want);want=null}};
 build();
-[menu,tabs].forEach(a=>a.forEach((b,i)=>b.addEventListener('click',()=>go(TABS[i].page))));
+[menu,tabs].forEach(a=>a.forEach((b,i)=>b.addEventListener('click',()=>TABS[i].url?location.href=TABS[i].url:go(TABS[i].page))));
 moons.forEach((b,i)=>b.addEventListener('click',()=>go(i*2)));
 $('#next').addEventListener('click',next);$('#openb').addEventListener('click',()=>open());$('#cover .front-face').addEventListener('click',()=>open());$('#prev').addEventListener('click',prev);
 // 사진을 누르면 크게 열기
 const view=$('#view');let back=null;
 const hide=()=>{view.classList.remove('on');back&&back.isConnected&&back.focus({preventScroll:true})};
-['#wrap','#list'].forEach(q=>$(q).addEventListener('click',e=>{if(q==='#list'){swiped=false;if(shut)return void open()}const t=e.target.closest('[data-go]');if(t){if(!swiped)go(+t.dataset.go);return}const z=e.target.closest(up?'.ph':'.zm'),b=z&&z.closest('.ph');if(!b||swiped||!idle())return;back=b.querySelector('.zm');const i=b.querySelector('img');view.firstElementChild.src=i.src;view.firstElementChild.alt=i.alt;view.classList.toggle('plate1',b.classList.contains('eng'));view.classList.add('on');view.focus()}));
+['#wrap','#list'].forEach(q=>$(q).addEventListener('click',e=>{if(q==='#list'){swiped=false;if(shut)return void open()}const t=e.target.closest('.zm')?null:e.target.closest('[data-go]');if(t){if(!swiped){const g=+t.dataset.go;go(g);if(up&&g%2&&t.classList.contains('arch'))requestAnimationFrame(()=>{const l=$('#list'),s=l.lastElementChild;if(s){if(l.scrollHeight>l.clientHeight)l.scrollTo({top:s.offsetTop-8,behavior:'smooth'});else s.scrollIntoView({behavior:'smooth',block:'start'})}})}return}const z=e.target.closest('.zm'),b=z&&z.closest('.ph');if(!b||swiped||!idle())return;back=b.querySelector('.zm');const i=b.querySelector('img');view.firstElementChild.src=i.dataset.full||i.src;view.firstElementChild.alt=i.alt;view.classList.toggle('plate1',b.classList.contains('eng'));view.classList.add('on');view.focus()}));
 view.addEventListener('click',hide);
 // 터치와 옆으로 눕힌 화면은 직접 처리: 누르면 넘기고, 밀면 민 방향으로 넘긴다
 let d0=null,touch=false;
 const wrap=$('#wrap');
-wrap.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch';swiped=false;d0=side||touch?[e.clientX,e.clientY,!!e.target.closest('.zm,.toc button')]:null},true);
+wrap.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch';swiped=false;d0=[e.clientX,e.clientY,!!e.target.closest('.zm,.toc button,.arch,a,.cta')]},true);
 wrap.addEventListener('touchstart',e=>e.stopPropagation(),{capture:true,passive:true});
 wrap.addEventListener('mousedown',e=>{if(touch||side)e.stopPropagation()},true);
 wrap.addEventListener('pointercancel',()=>{d0=null});
@@ -325,6 +467,11 @@ wrap.addEventListener('pointerup',e=>{if(!d0)return;
   else if(!pic&&Math.abs(o)<24)p>(side?b.top+b.height/2:b.left+b.width/2)?next():prev()});
 $('#mode button').addEventListener('click',()=>pick(side?'up':'side'));
 $$('#ask button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.v)));
+['mousedown','touchstart','pointerdown'].forEach(tp=>document.addEventListener(tp,e=>{if(e.target.closest&&e.target.closest('.prev1,.cta a,.cta button'))e.stopPropagation()},{capture:true}));
+
+document.addEventListener('click',e=>{const n=e.target.closest('.cta .no');if(n){e.stopPropagation();e.preventDefault();n.closest('.cta').classList.add('said')}},true);
+
+if(innerWidth<700&&innerHeight>innerWidth){want=null;$('#ask').classList.add('on')}
 // 세로 보기: 옆으로 밀어도 넘어간다
 let s0=null;
 $('#list').addEventListener('touchstart',e=>{s0=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
@@ -343,6 +490,51 @@ const size=()=>{c.width=innerWidth;c.height=innerHeight;A=Array.from({length:Mat
 const draw=m=>{x.clearRect(0,0,c.width,c.height);x.fillStyle='#b8a68a';for(const p of A){if(m){p.y-=p.v;p.x+=Math.sin(p.s+=.008)*.35;if(p.y<-5){p.y=c.height+5;p.x=Math.random()*c.width}}x.globalAlpha=.08+.22*(p.r/2.5);x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}};
 size();draw(false);addEventListener('resize',()=>{size();draw(false)});
 const loop=()=>{if(!calm.matches)draw(true);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+// ===== 이미지 편집 모드 (주소 끝에 ?edit 또는 Shift+E) =====
+(()=>{
+  const KEY='mirrorland-edits6',tpl=$('#pages').content;
+  const BASE={"10-0":{"dx":0,"dy":0,"sc":1,"ox":0.62,"oy":0,"zs":1.08},"11-0":{"dx":0,"dy":0,"sc":1,"ox":0.26,"oy":0.5,"zs":1},"12-0":{"dx":0,"dy":0,"sc":1,"ox":0.62,"oy":0,"zs":1.08},"14-0":{"dx":0,"dy":0,"sc":1,"ox":0.62,"oy":0.5,"zs":1},"15-0":{"dx":0,"dy":0,"sc":1,"ox":0.78,"oy":0.5,"zs":1},"16-0":{"dx":0,"dy":0,"sc":1,"ox":0.58,"oy":0,"zs":1},"17-0":{"dx":0,"dy":0,"sc":1,"ox":0.06,"oy":0.5,"zs":1},"6-0":{"dx":0,"dy":0,"sc":1,"ox":0.42,"oy":0,"zs":1.08},"7-1":{"dx":0,"dy":0,"sc":1,"ox":0,"oy":0.5,"zs":1},"9-0":{"dx":0,"dy":0,"sc":1,"ox":0.32,"oy":0.26,"zs":1},"7-0":{"dx":0,"dy":0,"sc":1,"ox":0.46,"oy":0.3,"zs":1},"8-0":{"dx":0,"dy":0,"sc":1,"ox":0.66,"oy":0.5,"zs":1},"9-1":{"dx":0,"dy":0,"sc":1,"ox":0.52,"oy":0.34,"zs":1.08},"13-0":{"dx":0,"dy":0,"sc":1,"ox":0.5,"oy":0.5,"zs":1},"6-1":{"dx":0,"dy":0,"sc":1,"ox":0.5,"oy":0.5,"zs":1.08},"8-1":{"dx":0,"dy":0,"sc":1,"ox":0.5,"oy":0.5,"zs":1},"18-1":{"dx":0,"dy":0,"sc":1,"ox":0.68,"oy":0.167,"zs":1.323},"18-2":{"dx":0,"dy":0,"sc":1,"ox":0.5,"oy":0.207,"zs":1.323},"18-3":{"dx":0,"dy":0,"sc":1,"ox":0.58,"oy":0.18,"zs":1.429},"18-4":{"dx":0,"dy":0,"sc":1,"ox":0.513,"oy":0.21,"zs":1.323},"18-5":{"dx":0,"dy":0,"sc":1,"ox":0.493,"oy":0.282,"zs":1.323},"18-6":{"dx":0,"dy":0,"sc":1,"ox":0.6,"oy":0.202,"zs":1.323},"18-7":{"dx":0,"dy":0,"sc":1,"ox":0.633,"oy":0.272,"zs":1.323},"18-8":{"dx":0,"dy":0,"sc":1,"ox":0.633,"oy":0.192,"zs":1.323},"19-0":{"dx":0,"dy":0,"sc":1,"ox":0.38,"oy":0.5,"zs":1},"18-0":{"dx":0,"dy":0,"sc":1.05,"ox":0.46,"oy":0.5,"zs":1},"4-0":{"dx":0,"dy":0,"sc":1,"ox":0.5,"oy":0.38,"zs":1}};
+  let E={};try{E=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+  E=Object.assign({},JSON.parse(JSON.stringify(BASE)),E);
+  const V=['dx','dy','sc','ox','oy','zs'],D={dx:0,dy:0,sc:1,ox:.5,oy:.5,zs:1};
+  [...tpl.querySelectorAll('.page')].forEach((p,i)=>p.querySelectorAll('.ph').forEach((ph,j)=>ph.dataset.k=(ph.closest('.span')&&i%2?(i-1):i)+'-'+j));
+  const paint=(el,v)=>V.forEach(n=>v&&n in v?el.style.setProperty('--'+n,v[n]):el.style.removeProperty('--'+n));
+  const applyAll=root=>root.querySelectorAll('.ph[data-k]').forEach(el=>paint(el,E[el.dataset.k]));
+  applyAll(tpl);key='';build();
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(E))}catch{}};
+  let on=false,sel=null;
+  const all=k=>[...document.querySelectorAll(`.ph[data-k="${k}"]`),...tpl.querySelectorAll(`.ph[data-k="${k}"]`)];
+  const get=k=>Object.assign({},D,E[k]||{});
+  const set=(k,v)=>{for(const n of V)v[n]=Math.round(v[n]*1000)/1000;E[k]=v;save();all(k).forEach(el=>paint(el,v))};
+  const name=el=>{const i=el.querySelector('img');return i.alt||i.getAttribute('src').split('/').pop()};
+  const pick=el=>{document.querySelectorAll('.ph.sel').forEach(x=>x.classList.remove('sel'));sel=el;if(el){el.classList.add('sel');$('#edn').textContent='선택: '+name(el)}else $('#edn').textContent='그림을 눌러 고르세요'};
+  const toggle=v=>{on=v;document.body.classList.toggle('editing',on);if(!on)pick(null)};
+  if(/[?&#]edit/.test(location.href))toggle(true);
+  addEventListener('keydown',e=>{
+    if(e.shiftKey&&(e.key==='E'||e.key==='e')&&!e.target.closest('input,textarea')){toggle(!on);e.preventDefault();e.stopImmediatePropagation();return}
+    if(!on||!sel||!e.key.startsWith('Arrow'))return;
+    e.preventDefault();e.stopImmediatePropagation();nudge({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key])},true);
+  function nudge(d){if(!sel)return;const k=sel.dataset.k,v=get(k),st=.04;
+    if(d==='left')v.ox=Math.min(1,v.ox+st);if(d==='right')v.ox=Math.max(0,v.ox-st);if(d==='up')v.oy=Math.min(1,v.oy+st);if(d==='down')v.oy=Math.max(0,v.oy-st);
+    if(d==='mid'){v.ox=.5;v.oy=.5}const fs=.6;if(d==='fl')v.dx-=fs;if(d==='fr')v.dx+=fs;if(d==='fu')v.dy-=fs;if(d==='fd')v.dy+=fs;set(k,v)}
+  let drag=null;
+  document.addEventListener('pointerdown',e=>{
+    if(!on)return;const el=e.target.closest('.page .ph');
+    if(!el){if(!e.target.closest('#ed'))pick(null);return}
+    e.preventDefault();e.stopPropagation();pick(el);
+  },true);
+  ['click','mousedown','touchstart','pointerup'].forEach(t=>document.addEventListener(t,e=>{if(on&&e.target.closest&&e.target.closest('.page .ph')){e.stopPropagation();if(t!=='pointerup')e.preventDefault()}},{capture:true,passive:false}));
+  addEventListener('wheel',e=>{if(!on||!sel||!e.target.closest('.page'))return;e.preventDefault();const k=sel.dataset.k,v=get(k),f=e.deltaY<0?1.04:1/1.04;
+    v.zs=Math.min(4,Math.max(1,v.zs*f));set(k,v)},{passive:false});
+  $('#ed').addEventListener('click',e=>{const btn=e.target.closest('button'),a=btn&&btn.dataset.a;if(!a)return;
+    if(a==='off')return toggle(false);
+    if(a==='copy'){const s=JSON.stringify(E),ta=$('#edo');ta.style.display='block';ta.value=s;ta.select();try{navigator.clipboard.writeText(s).catch(()=>{})}catch{}btn.textContent='복사됨!';setTimeout(()=>btn.textContent='수정값 복사',1500);return}
+    if(!sel)return;const k=sel.dataset.k;
+    if(['up','down','left','right','mid','fl','fr','fu','fd'].includes(a))return nudge(a);
+    if(a==='reset'){if(BASE[k])E[k]=Object.assign({},BASE[k]);else delete E[k];save();all(k).forEach(el=>paint(el,E[k]||null));return}
+    const v=get(k);if(a==='sc+')v.sc*=1.05;if(a==='sc-')v.sc/=1.05;if(a==='zs+')v.zs=Math.min(4,v.zs*1.08);if(a==='zs-')v.zs=Math.max(1,v.zs/1.08);set(k,v)});
+})();
+
 }
 
 // 오르골 소리: 브라우저 규칙상 처음 누르거나 키를 칠 때 시작돼요
@@ -355,6 +547,7 @@ function sndStart(){
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   if(!snd.ctx){snd.ctx=new AC();snd.g=snd.ctx.createGain();snd.g.gain.value=0;snd.g.connect(snd.ctx.destination)}
   if(snd.ctx.state!=='running')snd.ctx.resume();
+  if(!snd.fx){snd.fx={};snd.fxp={};for(const k of['page1','page2','page3','cover'])snd.fxp[k]=fetch(`snd/${k}.mp3?v=4`).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>snd.ctx.decodeAudioData(a,ok,no))).then(b=>snd.fx[k]=b).catch(()=>null)}
   snd.loading??=fetch('snd/musicbox.mp3').then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>snd.ctx.decodeAudioData(a,ok,no))).then(b=>snd.buf=b).catch(()=>{snd.loading=null});
   snd.loading.then(()=>{
     if(!snd.buf||!snd.on||snd.src)return;
@@ -362,6 +555,17 @@ function sndStart(){
     s.connect(snd.g);s.start();snd.src=s;const t=snd.ctx.currentTime;
     snd.g.gain.cancelScheduledValues(t);snd.g.gain.setValueAtTime(0,t);snd.g.gain.linearRampToValueAtTime(.34,t+2.500);paint();
   });
+}
+let lastFx=0,lastPg=0;
+function sfx(kind){
+  if(!snd.on||!snd.ctx||!snd.fx)return;const now=performance.now();if(now-lastFx<120)return;lastFx=now;
+  let k=kind;if(kind==='page'){lastPg=(lastPg+1+Math.floor(Math.random()*2))%3;k='page'+(lastPg+1)}
+  const b=snd.fx[k];if(!b){snd.fxp[k].then(x=>{if(x&&performance.now()-now<700)play(kind,x)});return}play(kind,b);
+}
+function play(kind,b){
+  if(!snd.on)return;if(snd.ctx.state!=='running')snd.ctx.resume();
+  const s=snd.ctx.createBufferSource(),g=snd.ctx.createGain();s.buffer=b;s.playbackRate.value=kind==='page'?.94+Math.random()*.12:1;
+  g.gain.value=kind==='page'?.1:.26;s.connect(g).connect(snd.ctx.destination);s.start();
 }
 function sndStop(){
   if(!snd.src)return;const s=snd.src,t=snd.ctx.currentTime;snd.src=null;

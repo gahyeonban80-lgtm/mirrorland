@@ -1,0 +1,382 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>미러랜드 네임카드 만들기</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=UnifrakturMaguntia&family=IM+Fell+English+SC&family=Cinzel+Decorative:wght@700&family=Gowun+Batang:wght@700&display=swap">
+<style>
+:root{--fc:#284a86;--gold:#b99b62;--ink:#1c120a}
+*{box-sizing:border-box}html,body{margin:0;background:#0d0907;color:#e8dcc4;font-family:"Gowun Batang",serif}
+.card{position:relative;width:1600px;height:900px;overflow:hidden;
+ background:radial-gradient(ellipse 45% 70% at 22% 45%,color-mix(in srgb,var(--bg,var(--fc)) 60%,transparent),transparent 72%),radial-gradient(ellipse 30% 90% at 3% 50%,color-mix(in srgb,var(--bg,var(--fc)) 35%,transparent),transparent 80%),
+ radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(0,0,0,.75)),linear-gradient(rgba(10,7,5,.72),rgba(10,7,5,.72)),url(img/leather.jpg) center/cover}
+.bram{position:absolute;width:900px;opacity:.55;filter:brightness(.8)}
+.art{position:absolute;left:80px;top:0;width:680px;height:900px;-webkit-mask:linear-gradient(90deg,transparent 0,#000 15%,#000 64%,transparent 92%),linear-gradient(0deg,transparent,#000 14%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 0,#000 15%,#000 64%,transparent 92%) intersect,linear-gradient(0deg,transparent,#000 14%)}
+.art img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:saturate(1.02) contrast(1.03)}
+.frame{position:absolute;inset:18px;border:1.5px solid color-mix(in srgb,var(--gold) 75%,transparent);pointer-events:none}
+.frame::after{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.cn{position:absolute;width:46px;height:46px;border:solid var(--gold);border-width:3px 0 0 3px}
+.cn::after{content:"";position:absolute;left:4px;top:4px;width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
+.paper{position:absolute;left:628px;top:58px;width:902px;height:784px;padding:46px 62px 0;-webkit-mask:url(nc/deckle.png) 0 0/100% 100%;
+ background:radial-gradient(farthest-side,rgba(236,222,194,.5) 55%,transparent),radial-gradient(ellipse 80% 75% at 50% 48%,transparent 55%,rgba(70,44,20,.35)),url(img/paper3.jpg) center/cover;
+ color:var(--ink)}
+.pshadow{position:absolute;left:628px;top:58px;width:902px;height:784px;filter:blur(24px);transform:translate(-12px,20px)}
+.pshadow i{position:absolute;inset:-4px;background:rgba(0,0,0,.92);-webkit-mask:url(nc/deckle.png) 0 0/100% 100%}
+.pc{position:absolute;width:118px;height:118px;background:#2c1b0e;opacity:.78;-webkit-mask:url(nc/corner.png) 0 0/100% 100%}
+.gc{position:absolute;width:112px;height:112px;background:linear-gradient(135deg,#e2c88e,#9a7a42 60%,#6e5228);-webkit-mask:url(nc/corner.png) 0 0/100% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.8))}
+.br{position:absolute;filter:drop-shadow(0 10px 8px rgba(0,0,0,.75)) brightness(.9)}
+.fly{position:absolute;background:color-mix(in srgb,var(--fc) 60%,#cfe0ff);-webkit-mask:url(ic/blueveil.svg) center/contain no-repeat;filter:drop-shadow(0 0 8px var(--fc)) drop-shadow(0 0 14px color-mix(in srgb,var(--fc) 70%,#fff))}
+.wr{position:absolute;right:30px;top:24px;width:274px;height:274px;background:url(pl/wreath.png) center/contain no-repeat;opacity:.8}
+.dust{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,236,200,.5) 0 1.2px,transparent 2px),radial-gradient(circle,rgba(255,236,200,.35) 0 1px,transparent 1.8px);background-size:137px 163px,89px 71px;background-position:13px 29px,51px 7px;-webkit-mask:linear-gradient(90deg,#000,transparent 45%);opacity:.7}
+.fac{display:inline-grid;grid-template-columns:auto auto;column-gap:16px;row-gap:6px;white-space:nowrap;align-items:center;font:400 calc(var(--fs,1)*46px)/1 "IM Fell English SC",serif;letter-spacing:.12em;color:var(--fc);text-shadow:0 0 .5px var(--fc)}
+.fac i{width:66px;height:66px;background:var(--fc);-webkit-mask:url(ic/blueveil.svg) center/contain no-repeat}
+.fac span{display:none}
+.nm{display:flex;align-items:baseline;gap:26px;margin:18px 0 0;white-space:nowrap;height:108px;width:max-content;flex-wrap:wrap;align-content:flex-end;overflow:visible;font-size:calc(var(--ns,1)*1px)}
+.nm h1{margin:0;font:400 calc(var(--ns,1)*92px)/1 "Song Myung";letter-spacing:.04em;color:#1a0f08;text-shadow:0 0 .2em rgba(236,222,194,.7),1px 1px 0 rgba(90,50,20,.35)}
+.nm b{font:400 calc(var(--ns,1)*58px)/1 "UnifrakturMaguntia",serif;letter-spacing:.02em;color:var(--fc);text-shadow:0 2px 0 rgba(255,245,220,.35)}
+.orn{width:470px;color:#3a2716;margin:6px 0 4px}
+.tag{white-space:nowrap;height:52px;margin:0 0 22px;font:400 40px/1.3 "Song Myung";color:#4a1c12}
+.cols{display:grid;grid-template-columns:400px 1fr;gap:36px}
+dl{display:grid;grid-template-columns:auto 1fr;margin:0;font:400 38px/1.2 "Song Myung";border-top:2px solid rgba(40,24,12,.6)}
+dt,dd{margin:0;padding:0;height:79px;display:flex;align-items:center;white-space:nowrap;border-bottom:1px dotted rgba(40,24,12,.6)}dt{padding:0 22px 0 0;color:var(--fc);font-size:32px;-webkit-text-stroke:.9px var(--fc);paint-order:stroke fill}
+h4{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:400 30px/1 "Song Myung";letter-spacing:.22em;color:var(--fc);-webkit-text-stroke:.9px var(--fc);paint-order:stroke fill}
+h4::before,h4::after{content:"";flex:1;border-top:1.5px solid rgba(40,24,12,.55)}
+.kw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.kw span{padding:0;height:62px;display:flex;align-items:center;justify-content:center;white-space:nowrap;text-align:center;font:400 36px/1 "Song Myung";border:1.5px solid rgba(40,24,12,.55);outline:1px solid rgba(40,24,12,.25);outline-offset:3px;background:rgba(255,248,230,.18)}
+.ab{margin:0 0 10px;font:400 38px/1.3 "Song Myung";color:var(--ink)}
+.ab b{white-space:nowrap;height:47px;display:block;font:400 36px/1.3 "Song Myung";color:var(--ink)}.ab b::before{content:"◆";color:var(--fc);font-size:.6em;margin-right:.6em;vertical-align:.2em}
+.wp{position:absolute;right:62px;top:56px;z-index:1;width:210px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:50%;background:radial-gradient(circle,rgba(255,248,230,.45),transparent 62%)}
+.wp small{display:none}
+.wp b{white-space:nowrap;width:max-content;font:400 34px/1 "Song Myung"}
+.wp i{width:74px;height:74px;background:var(--ink);-webkit-mask:url(ic/w-noel.svg) center/contain no-repeat}
+.sel{position:absolute;left:62px;right:62px;bottom:34px;display:flex;align-items:flex-end;justify-content:space-between}
+.sel em{position:absolute;left:0;top:-30px;font:700 13px/1 "Cinzel Decorative",serif;letter-spacing:.3em;color:#5a4330;font-style:normal}
+.th{position:relative;width:62px;height:78px;clip-path:path("M1 78V30Q3 10 31 1Q59 10 61 30V78Z");background:#2a1c12;padding:3px;filter:grayscale(.85) brightness(.75) sepia(.3);opacity:.8}
+.th img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;clip-path:path("M0 75V29Q2 9 28 1Q54 9 56 29V75Z")}
+.th.on{filter:drop-shadow(0 0 10px var(--fc)) drop-shadow(0 0 4px #e2c88e);opacity:1;background:linear-gradient(#e2c88e,#9a7a42);transform:scale(1.18);transform-origin:0 50%}
+.roster{position:absolute;left:0;top:0;bottom:0;width:150px;padding:120px 0 0 44px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(90deg,rgba(8,5,4,.92) 40%,transparent)}
+.roster .on::after{content:""}
+.mk{position:absolute;left:24px;width:0;height:0;border:9px solid transparent;border-left:12px solid #e2c88e;filter:drop-shadow(0 0 4px #000)}
+
+#stagewrap{position:relative;margin:12px auto 0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:translate(calc(var(--dx,0)*1px),calc(var(--dy,0)*1px)) scale(var(--zs,1)) scaleX(var(--fl,1));transform-origin:50% 40%}
+.art.sel{outline:3px dashed #e2c88e;outline-offset:-3px}
+#ed{max-width:760px;margin:12px auto 24px;padding:14px 16px;background:#1b1410;border:1px solid #4a3a26;border-radius:10px;display:grid;gap:12px;font-size:15px}
+#ed h2{margin:0;font:400 20px/1.2 "Song Myung",serif;color:#e2c88e}
+#ed p{margin:0;color:#b9a888;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,44px);gap:4px}
+#ed button{font:inherit;color:#f3e7cf;background:#2c2118;border:1px solid #6b5536;border-radius:8px;padding:8px 12px;cursor:pointer;min-height:44px}
+#ed button:hover{background:#3a2c1f}
+#ed button.main{background:#6b4f24;border-color:#b99b62}
+.lab{min-width:64px;color:#cdbb98}
+#val{font-variant-numeric:tabular-nums;color:#cdbb98}
+#out{display:none;width:100%;height:70px;background:#0f0b08;color:#e8dcc4;border:1px solid #4a3a26;border-radius:6px;font:12px monospace}
+#shot{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:16px}
+#shot img{max-width:96vw;max-height:76vh;border:1px solid #6b5536}
+#shot.on{display:flex}
+
+.fac em{font-style:normal}
+[contenteditable]{outline:none;border-radius:3px;cursor:text;transition:box-shadow .15s}
+.editing [contenteditable]:hover{box-shadow:0 0 0 2px rgba(226,200,142,.55)}
+.editing [contenteditable]:focus{box-shadow:0 0 0 2px #e2c88e;background:rgba(255,246,220,.25)}
+</style><style>
+.nav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.nav b{min-width:120px;text-align:center;font:400 22px/1 "Song Myung",serif;color:#e2c88e}
+.nav small{color:#b9a888}
+.th{cursor:pointer}
+.sw{position:absolute;top:50%;translate:0 -50%;z-index:5;width:48px;height:96px;border:0;border-radius:8px;background:rgba(10,7,5,.55);color:#e2c88e;font-size:26px;cursor:pointer}
+</style></head><body><a id="backsite" href="index.html" style="position:fixed;left:12px;top:12px;z-index:50;padding:10px 14px;font:700 15px/1 'Gowun Batang',serif;color:#f3e7cf;background:rgba(16,12,10,.85);border:1px solid #6b5536;text-decoration:none">← 사이트로 돌아가기</a><div id="stagewrap"><div id="stage"><div class="card" data-n="heart" style="--fc:#86101e;display:none">
+<div class="dust"></div>
+<div class="art"><img src="ch/heart.webp"></div>
+<div class="roster"><div class="th on"><img src="pl/face-heart.jpg"></div><div class="th"><img src="pl/face-rabbit.jpg"></div><div class="th"><img src="pl/face-hatter.jpg"></div><div class="th"><img src="pl/face-cheshire.jpg"></div><div class="th"><img src="pl/face-bluemoth.jpg"></div><div class="th"><img src="pl/face-noel.jpg"></div><div class="th"><img src="pl/face-white.jpg"></div><div class="th"><img src="pl/face-jabberwock.jpg"></div><i class="mk" style="top:150px"></i></div><div class="pshadow"><i></i></div><div class="paper">
+ <div class="wr"></div>
+ <i class="pc" style="right:22px;top:22px;transform:scaleX(-1)"></i><i class="pc" style="left:22px;bottom:22px;transform:scaleY(-1)"></i>
+ <div class="wp"><i style="-webkit-mask:url(ic/w-heart.svg) center/contain no-repeat;mask:url(ic/w-heart.svg) center/contain no-repeat"></i><small>주무기</small><b>가시 채찍</b></div>
+ <div class="fac"><i style="-webkit-mask:url(ic/crimson-heart.svg) center/contain no-repeat;mask:url(ic/crimson-heart.svg) center/contain no-repeat"></i><em class="fe">CRIMSON HEART</em><span>크림슨 하트</span></div>
+ <div class="nm"><h1>하트</h1><b>Heart</b></div>
+ <div class="orn"><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg></div>
+ <p class="tag">“갖고 싶은 건 원래 가져야 끝나거든.”</p>
+ <div class="cols"><div><dl><dt>직위</dt><dd>크림슨 하트 군주</dd><dt>나이</dt><dd>35세</dd><dt>키</dt><dd>192cm</dd></dl>
+  </div>
+  <div><h4>성격</h4><div class="kw"><span>젠틀</span><span>여유</span><span>집착</span><span>독점욕</span></div>
+  <h4>이능력</h4><p class="ab"><b>크림슨 그립</b></p><p class="ab"><b>장미의 위압</b></p></div></div>
+</div>
+<div class="frame"></div>
+<img class="br" src="nc/br-b.png" style="left:1290px;top:-34px;width:470px;transform:rotate(2deg)">
+<img class="br" src="nc/br-a.png" style="left:300px;top:540px;width:600px;transform:rotate(2deg)">
+
+<i class="gc" style="left:10px;top:10px"></i><i class="gc" style="right:10px;top:10px;transform:scaleX(-1)"></i><i class="gc" style="left:10px;bottom:10px;transform:scaleY(-1)"></i><i class="gc" style="right:10px;bottom:10px;transform:scale(-1)"></i>
+</div><div class="card" data-n="rabbit" style="--fc:#b5202e;display:none">
+<div class="dust"></div>
+<div class="art"><img src="ch/rabbit.webp"></div>
+<div class="roster"><div class="th"><img src="pl/face-heart.jpg"></div><div class="th on"><img src="pl/face-rabbit.jpg"></div><div class="th"><img src="pl/face-hatter.jpg"></div><div class="th"><img src="pl/face-cheshire.jpg"></div><div class="th"><img src="pl/face-bluemoth.jpg"></div><div class="th"><img src="pl/face-noel.jpg"></div><div class="th"><img src="pl/face-white.jpg"></div><div class="th"><img src="pl/face-jabberwock.jpg"></div><i class="mk" style="top:234px"></i></div><div class="pshadow"><i></i></div><div class="paper">
+ <div class="wr"></div>
+ <i class="pc" style="right:22px;top:22px;transform:scaleX(-1)"></i><i class="pc" style="left:22px;bottom:22px;transform:scaleY(-1)"></i>
+ <div class="wp"><i style="-webkit-mask:url(ic/w-rabbit.svg) center/contain no-repeat;mask:url(ic/w-rabbit.svg) center/contain no-repeat"></i><small>주무기</small><b>시계 사슬</b></div>
+ <div class="fac"><i style="-webkit-mask:url(ic/crimson-heart.svg) center/contain no-repeat;mask:url(ic/crimson-heart.svg) center/contain no-repeat"></i><em class="fe">CRIMSON HEART</em><span>크림슨 하트</span></div>
+ <div class="nm"><h1>래빗</h1><b>Rabbit</b></div>
+ <div class="orn"><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg></div>
+ <p class="tag">“느, 늦어요…!”</p>
+ <div class="cols"><div><dl><dt>직위</dt><dd>크림슨 하트 집행관</dd><dt>나이</dt><dd>28세</dd><dt>키</dt><dd>160cm</dd></dl>
+  </div>
+  <div><h4>성격</h4><div class="kw"><span>성실</span><span>책임감</span><span>규칙 집착</span><span>순진</span></div>
+  <h4>이능력</h4><p class="ab"><b>크로노 클록</b></p><p class="ab"><b>규칙 집행</b></p></div></div>
+</div>
+<div class="frame"></div>
+<img class="br" src="nc/br-b.png" style="left:1290px;top:-34px;width:470px;transform:rotate(2deg)">
+<img class="br" src="nc/br-a.png" style="left:300px;top:540px;width:600px;transform:rotate(2deg)">
+
+<i class="gc" style="left:10px;top:10px"></i><i class="gc" style="right:10px;top:10px;transform:scaleX(-1)"></i><i class="gc" style="left:10px;bottom:10px;transform:scaleY(-1)"></i><i class="gc" style="right:10px;bottom:10px;transform:scale(-1)"></i>
+</div><div class="card" data-n="hatter" style="--fc:#1d6a3c;display:none">
+<div class="dust"></div>
+<div class="art"><img src="ch/hatter.webp"></div>
+<div class="roster"><div class="th"><img src="pl/face-heart.jpg"></div><div class="th"><img src="pl/face-rabbit.jpg"></div><div class="th on"><img src="pl/face-hatter.jpg"></div><div class="th"><img src="pl/face-cheshire.jpg"></div><div class="th"><img src="pl/face-bluemoth.jpg"></div><div class="th"><img src="pl/face-noel.jpg"></div><div class="th"><img src="pl/face-white.jpg"></div><div class="th"><img src="pl/face-jabberwock.jpg"></div><i class="mk" style="top:318px"></i></div><div class="pshadow"><i></i></div><div class="paper">
+ <div class="wr"></div>
+ <i class="pc" style="right:22px;top:22px;transform:scaleX(-1)"></i><i class="pc" style="left:22px;bottom:22px;transform:scaleY(-1)"></i>
+ <div class="wp"><i style="-webkit-mask:url(ic/w-hatter.svg) center/contain no-repeat;mask:url(ic/w-hatter.svg) center/contain no-repeat"></i><small>주무기</small><b>지팡이 총</b></div>
+ <div class="fac"><i style="-webkit-mask:url(ic/mad-tea-party.svg) center/contain no-repeat;mask:url(ic/mad-tea-party.svg) center/contain no-repeat"></i><em class="fe">MAD TEA PARTY</em><span>매드 티파티</span></div>
+ <div class="nm"><h1>매드해터</h1><b>Mad Hatter</b></div>
+ <div class="orn"><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg></div>
+ <p class="tag">“괜찮아요 괜찮아요~ 안 죽어요, 아마!”</p>
+ <div class="cols"><div><dl><dt>직위</dt><dd>매드 티파티 호스트</dd><dt>나이</dt><dd>27세</dd><dt>키</dt><dd>186cm</dd></dl>
+  </div>
+  <div><h4>성격</h4><div class="kw"><span>자유분방</span><span>장난기</span><span>광기</span><span>계산적</span></div>
+  <h4>이능력</h4><p class="ab"><b>끝없는 티타임</b></p><p class="ab"><b>광기의 찻잔</b></p></div></div>
+</div>
+<div class="frame"></div>
+<img class="br" src="nc/br-b.png" style="left:1290px;top:-34px;width:470px;transform:rotate(2deg)">
+<img class="br" src="nc/br-a.png" style="left:300px;top:540px;width:600px;transform:rotate(2deg)">
+
+<i class="gc" style="left:10px;top:10px"></i><i class="gc" style="right:10px;top:10px;transform:scaleX(-1)"></i><i class="gc" style="left:10px;bottom:10px;transform:scaleY(-1)"></i><i class="gc" style="right:10px;bottom:10px;transform:scale(-1)"></i>
+</div><div class="card" data-n="cheshire" style="--fc:#6b2c93;display:none">
+<div class="dust"></div>
+<div class="art"><img src="ch/cheshire.webp"></div>
+<div class="roster"><div class="th"><img src="pl/face-heart.jpg"></div><div class="th"><img src="pl/face-rabbit.jpg"></div><div class="th"><img src="pl/face-hatter.jpg"></div><div class="th on"><img src="pl/face-cheshire.jpg"></div><div class="th"><img src="pl/face-bluemoth.jpg"></div><div class="th"><img src="pl/face-noel.jpg"></div><div class="th"><img src="pl/face-white.jpg"></div><div class="th"><img src="pl/face-jabberwock.jpg"></div><i class="mk" style="top:402px"></i></div><div class="pshadow"><i></i></div><div class="paper">
+ <div class="wr"></div>
+ <i class="pc" style="right:22px;top:22px;transform:scaleX(-1)"></i><i class="pc" style="left:22px;bottom:22px;transform:scaleY(-1)"></i>
+ <div class="wp"><i style="-webkit-mask:url(ic/w-cheshire.svg) center/contain no-repeat;mask:url(ic/w-cheshire.svg) center/contain no-repeat"></i><small>주무기</small><b>강철 발톱 장갑</b></div>
+ <div class="fac"><i style="-webkit-mask:url(ic/mad-tea-party.svg) center/contain no-repeat;mask:url(ic/mad-tea-party.svg) center/contain no-repeat"></i><em class="fe">MAD TEA PARTY</em><span>매드 티파티</span></div>
+ <div class="nm"><h1>체셔</h1><b>Cheshire</b></div>
+ <div class="orn"><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg></div>
+ <p class="tag">“들켰네~ 일부러 그런 건데.”</p>
+ <div class="cols"><div><dl><dt>직위</dt><dd>정보 브로커</dd><dt>나이</dt><dd>24세</dd><dt>키</dt><dd>180cm</dd></dl>
+  </div>
+  <div><h4>성격</h4><div class="kw"><span>능글</span><span>교활</span><span>장난기</span><span>변덕</span></div>
+  <h4>이능력</h4><p class="ab"><b>그림자 도약</b></p><p class="ab"><b>거짓 간파</b></p></div></div>
+</div>
+<div class="frame"></div>
+<img class="br" src="nc/br-b.png" style="left:1290px;top:-34px;width:470px;transform:rotate(2deg)">
+<img class="br" src="nc/br-a.png" style="left:300px;top:540px;width:600px;transform:rotate(2deg)">
+
+<i class="gc" style="left:10px;top:10px"></i><i class="gc" style="right:10px;top:10px;transform:scaleX(-1)"></i><i class="gc" style="left:10px;bottom:10px;transform:scaleY(-1)"></i><i class="gc" style="right:10px;bottom:10px;transform:scale(-1)"></i>
+</div><div class="card" data-n="bluemoth" style="--fc:#1d3c8f;display:none">
+<div class="dust"></div>
+<div class="art"><img src="ch/bluemoth.webp"></div>
+<div class="roster"><div class="th"><img src="pl/face-heart.jpg"></div><div class="th"><img src="pl/face-rabbit.jpg"></div><div class="th"><img src="pl/face-hatter.jpg"></div><div class="th"><img src="pl/face-cheshire.jpg"></div><div class="th on"><img src="pl/face-bluemoth.jpg"></div><div class="th"><img src="pl/face-noel.jpg"></div><div class="th"><img src="pl/face-white.jpg"></div><div class="th"><img src="pl/face-jabberwock.jpg"></div><i class="mk" style="top:486px"></i></div><div class="pshadow"><i></i></div><div class="paper">
+ <div class="wr"></div>
+ <i class="pc" style="right:22px;top:22px;transform:scaleX(-1)"></i><i class="pc" style="left:22px;bottom:22px;transform:scaleY(-1)"></i>
+ <div class="wp"><i style="-webkit-mask:url(ic/w-bluemoth.svg) center/contain no-repeat;mask:url(ic/w-bluemoth.svg) center/contain no-repeat"></i><small>주무기</small><b>푸른 랜턴</b></div>
+ <div class="fac"><i style="-webkit-mask:url(ic/blueveil.svg) center/contain no-repeat;mask:url(ic/blueveil.svg) center/contain no-repeat"></i><em class="fe">BLUEVEIL</em><span>블루베일</span></div>
+ <div class="nm"><h1>블루모스</h1><b>Blue Moth</b></div>
+ <div class="orn"><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg></div>
+ <p class="tag">“또 도망가시려고요?”</p>
+ <div class="cols"><div><dl><dt>직위</dt><dd>블루베일 예언자</dd><dt>나이</dt><dd>나이 불명</dd><dt>키</dt><dd>188cm</dd></dl>
+  </div>
+  <div><h4>성격</h4><div class="kw"><span>나른함</span><span>계략</span><span>집착</span><span>독점욕</span></div>
+  <h4>이능력</h4><p class="ab"><b>꿈 건너기</b></p><p class="ab"><b>푸른 연기</b></p></div></div>
+</div>
+<div class="frame"></div>
+<img class="br" src="nc/br-b.png" style="left:1290px;top:-34px;width:470px;transform:rotate(2deg)">
+<img class="br" src="nc/br-a.png" style="left:300px;top:540px;width:600px;transform:rotate(2deg)">
+
+<i class="gc" style="left:10px;top:10px"></i><i class="gc" style="right:10px;top:10px;transform:scaleX(-1)"></i><i class="gc" style="left:10px;bottom:10px;transform:scaleY(-1)"></i><i class="gc" style="right:10px;bottom:10px;transform:scale(-1)"></i>
+</div><div class="card" data-n="noel" style="--fc:#1a7ca6;display:none">
+<div class="dust"></div>
+<div class="art"><img src="ch/noel.webp"></div>
+<div class="roster"><div class="th"><img src="pl/face-heart.jpg"></div><div class="th"><img src="pl/face-rabbit.jpg"></div><div class="th"><img src="pl/face-hatter.jpg"></div><div class="th"><img src="pl/face-cheshire.jpg"></div><div class="th"><img src="pl/face-bluemoth.jpg"></div><div class="th on"><img src="pl/face-noel.jpg"></div><div class="th"><img src="pl/face-white.jpg"></div><div class="th"><img src="pl/face-jabberwock.jpg"></div><i class="mk" style="top:570px"></i></div><div class="pshadow"><i></i></div><div class="paper">
+ <div class="wr"></div>
+ <i class="pc" style="right:22px;top:22px;transform:scaleX(-1)"></i><i class="pc" style="left:22px;bottom:22px;transform:scaleY(-1)"></i>
+ <div class="wp"><i style="-webkit-mask:url(ic/w-noel.svg) center/contain no-repeat;mask:url(ic/w-noel.svg) center/contain no-repeat"></i><small>주무기</small><b>보팔 소드</b></div>
+ <div class="fac"><i style="-webkit-mask:url(ic/blueveil.svg) center/contain no-repeat;mask:url(ic/blueveil.svg) center/contain no-repeat"></i><em class="fe">BLUEVEIL</em><span>블루베일</span></div>
+ <div class="nm"><h1>노엘</h1><b>Noel</b></div>
+ <div class="orn"><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg></div>
+ <p class="tag">“난 앨리스가 아니라, 노엘이야.”</p>
+ <div class="cols"><div><dl><dt>직위</dt><dd>1대 앨리스</dd><dt>나이</dt><dd>20세</dd><dt>키</dt><dd>172cm</dd></dl>
+  </div>
+  <div><h4>성격</h4><div class="kw"><span>까칠</span><span>경계심</span><span>무뚝뚝</span><span>일편단심</span></div>
+  <h4>이능력</h4><p class="ab"><b>길잡이</b></p><p class="ab"><b>왜곡 내성</b></p></div></div>
+</div>
+<div class="frame"></div>
+<img class="br" src="nc/br-b.png" style="left:1290px;top:-34px;width:470px;transform:rotate(2deg)">
+<img class="br" src="nc/br-a.png" style="left:300px;top:540px;width:600px;transform:rotate(2deg)">
+
+<i class="gc" style="left:10px;top:10px"></i><i class="gc" style="right:10px;top:10px;transform:scaleX(-1)"></i><i class="gc" style="left:10px;bottom:10px;transform:scaleY(-1)"></i><i class="gc" style="right:10px;bottom:10px;transform:scale(-1)"></i>
+</div><div class="card" data-n="white" style="--fc:#676b75;display:none">
+<div class="dust"></div>
+<div class="art"><img src="ch/white.webp"></div>
+<div class="roster"><div class="th"><img src="pl/face-heart.jpg"></div><div class="th"><img src="pl/face-rabbit.jpg"></div><div class="th"><img src="pl/face-hatter.jpg"></div><div class="th"><img src="pl/face-cheshire.jpg"></div><div class="th"><img src="pl/face-bluemoth.jpg"></div><div class="th"><img src="pl/face-noel.jpg"></div><div class="th on"><img src="pl/face-white.jpg"></div><div class="th"><img src="pl/face-jabberwock.jpg"></div><i class="mk" style="top:654px"></i></div><div class="pshadow"><i></i></div><div class="paper">
+ <div class="wr"></div>
+ <i class="pc" style="right:22px;top:22px;transform:scaleX(-1)"></i><i class="pc" style="left:22px;bottom:22px;transform:scaleY(-1)"></i>
+ <div class="wp"><i style="-webkit-mask:url(ic/w-white.svg) center/contain no-repeat;mask:url(ic/w-white.svg) center/contain no-repeat"></i><small>주무기</small><b>장검</b></div>
+ <div class="fac"><i style="-webkit-mask:url(ic/silver-fang.svg) center/contain no-repeat;mask:url(ic/silver-fang.svg) center/contain no-repeat"></i><em class="fe">SILVER FANG</em><span>실버팽</span></div>
+ <div class="nm"><h1>화이트</h1><b>White</b></div>
+ <div class="orn"><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg></div>
+ <p class="tag">“감히 나를 거절해? …재밌네.”</p>
+ <div class="cols"><div><dl><dt>직위</dt><dd>실버팽 지배자</dd><dt>나이</dt><dd>외형 32세</dd><dt>키</dt><dd>190cm</dd></dl>
+  </div>
+  <div><h4>성격</h4><div class="kw"><span>오만</span><span>지배욕</span><span>권력욕</span><span>승부욕</span></div>
+  <h4>이능력</h4><p class="ab"><b>백왕의 명령</b></p><p class="ab"><b>백장미의 검</b></p></div></div>
+</div>
+<div class="frame"></div>
+<img class="br" src="nc/br-b.png" style="left:1290px;top:-34px;width:470px;transform:rotate(2deg)">
+<img class="br" src="nc/br-a.png" style="left:300px;top:540px;width:600px;transform:rotate(2deg)">
+
+<i class="gc" style="left:10px;top:10px"></i><i class="gc" style="right:10px;top:10px;transform:scaleX(-1)"></i><i class="gc" style="left:10px;bottom:10px;transform:scaleY(-1)"></i><i class="gc" style="right:10px;bottom:10px;transform:scale(-1)"></i>
+</div><div class="card" data-n="jabberwock" style="--fc:#b2367a;display:none">
+<div class="dust"></div>
+<div class="art"><img src="ch/jabberwock.webp"></div>
+<div class="roster"><div class="th"><img src="pl/face-heart.jpg"></div><div class="th"><img src="pl/face-rabbit.jpg"></div><div class="th"><img src="pl/face-hatter.jpg"></div><div class="th"><img src="pl/face-cheshire.jpg"></div><div class="th"><img src="pl/face-bluemoth.jpg"></div><div class="th"><img src="pl/face-noel.jpg"></div><div class="th"><img src="pl/face-white.jpg"></div><div class="th on"><img src="pl/face-jabberwock.jpg"></div><i class="mk" style="top:738px"></i></div><div class="pshadow"><i></i></div><div class="paper">
+ <div class="wr"></div>
+ <i class="pc" style="right:22px;top:22px;transform:scaleX(-1)"></i><i class="pc" style="left:22px;bottom:22px;transform:scaleY(-1)"></i>
+ <div class="wp"><i style="-webkit-mask:url(ic/w-jabberwock.svg) center/contain no-repeat;mask:url(ic/w-jabberwock.svg) center/contain no-repeat"></i><small>주무기</small><b>처형 도끼</b></div>
+ <div class="fac"><i style="-webkit-mask:url(ic/silver-fang.svg) center/contain no-repeat;mask:url(ic/silver-fang.svg) center/contain no-repeat"></i><em class="fe">SILVER FANG</em><span>실버팽</span></div>
+ <div class="nm"><h1>재버워크</h1><b>Jabberwock</b></div>
+ <div class="orn"><svg viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 15C40 3 78 4 101 12C107 14 113 12 112 7C111 2 103 3 104 8C105 11 109 11 110 9"/><path d="M237 15C200 3 162 4 139 12C133 14 127 12 128 7C129 2 137 3 136 8C135 11 131 11 130 9"/><path stroke-width=".8" d="M22 14C50 8 78 9 98 15M218 14C190 8 162 9 142 15"/></g><path fill="currentColor" d="M120 7l4.500 8-4.500 8-4.500-8zM3 13.500l3 1.500-3 1.500-3-1.500zM237 13.500l3 1.500-3 1.500-3-1.500z"/></svg></div>
+ <p class="tag">“달이 차올랐군… 사냥 시작이군.”</p>
+ <div class="cols"><div><dl><dt>직위</dt><dd>실버팽 사냥개</dd><dt>나이</dt><dd>외형 27세</dd><dt>키</dt><dd>196cm</dd></dl>
+  </div>
+  <div><h4>성격</h4><div class="kw"><span>과묵</span><span>충직</span><span>대형견</span><span>질투</span></div>
+  <h4>이능력</h4><p class="ab"><b>괴물화</b></p><p class="ab"><b>눈먼 사냥</b></p></div></div>
+</div>
+<div class="frame"></div>
+<img class="br" src="nc/br-b.png" style="left:1290px;top:-34px;width:470px;transform:rotate(2deg)">
+<img class="br" src="nc/br-a.png" style="left:300px;top:540px;width:600px;transform:rotate(2deg)">
+
+<i class="gc" style="left:10px;top:10px"></i><i class="gc" style="right:10px;top:10px;transform:scaleX(-1)"></i><i class="gc" style="left:10px;bottom:10px;transform:scaleY(-1)"></i><i class="gc" style="right:10px;bottom:10px;transform:scale(-1)"></i>
+</div></div></div>
+<div id="ed">
+ <div class="row"><label class="up" style="font:inherit;font-size:15px;color:#f3e7cf;background:#6b4f24;border:1px solid #b99b62;border-radius:8px;padding:8px 14px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center">사진 올리기<input type="file" id="upimg" accept="image/*" hidden></label><span class="lab">진영</span><select id="facs" style="font:inherit;font-size:15px;color:#f3e7cf;background:#1b1410;border:1px solid #6b5536;border-radius:8px;padding:8px 10px;min-height:44px"><option value="0">크림슨 하트</option><option value="1">매드 티파티</option><option value="2">블루베일</option><option value="3">실버팽</option></select></div><div class="row" style="gap:10px;flex-wrap:wrap"><span class="lab">포인트색</span><input type="color" id="cfc" style="width:52px;height:40px;border:1px solid #6b5536;background:none"><input type="hidden" id="cbg"><input type="hidden" id="cgd"></div><div class="row" style="gap:6px;flex-wrap:wrap" id="wpick"><button type="button" id="wtog" aria-expanded="false" style="font:inherit;font-size:15px;color:#f3e7cf;background:#2c2118;border:1px solid #6b5536;border-radius:8px;padding:6px 14px;min-height:48px;display:inline-flex;align-items:center;gap:10px;cursor:pointer">무기 아이콘 <i id="wcur" style="width:30px;height:30px;background:#e8dcc4"></i><span id="warr" style="transition:transform .3s">▾</span></button><div id="wgrid" style="display:flex;flex-wrap:wrap;gap:6px;width:100%;overflow:hidden;max-height:0;transition:max-height .45s ease"></div></div><div class="row" style="display:none"><b id="who" hidden></b><small id="pos" hidden></small></div>
+ <p>나만의 네임카드를 만들어 보세요. 「사진 올리기」로 이미지를 넣고, 방향 버튼·방향키로 옮기고, 확대 버튼·마우스 휠로 크기를 바꿔요. 카드 위 글씨는 눌러서 바로 고치고 엔터로 끝내요. 이 브라우저에 자동 저장돼요.</p>
+ <div class="row" style="gap:18px;align-items:flex-start">
+  <div class="pad">
+   <span></span><button data-a="up" aria-label="위로">▲</button><span></span>
+   <button data-a="left" aria-label="왼쪽으로">◀</button><button data-a="mid" aria-label="가운데로">●</button><button data-a="right" aria-label="오른쪽으로">▶</button>
+   <span></span><button data-a="down" aria-label="아래로">▼</button><span></span>
+  </div>
+  <div style="display:grid;gap:8px">
+   <div class="row"><span class="lab">확대</span><button data-a="zin">＋</button><button data-a="zout">－</button></div>
+   <div class="row"><span class="lab">방향</span><button data-a="flip">좌우 반전</button></div>
+   <div class="row"><span class="lab">이동 폭</span><button data-a="step" id="stepb">보통</button></div>
+  </div>
+ </div>
+ <div id="val"></div>
+ <div class="row"><button data-a="reset">그림 원래대로</button><button data-a="treset">글씨 예시로</button><button data-a="png" class="main">PNG로 저장</button></div>
+ <textarea id="out" readonly></textarea>
+</div>
+<div id="shot"><img alt="만든 네임카드"><div class="row"><button type="button" id="dl" style="display:none;font:inherit;color:#f3e7cf;background:#6b4f24;border:1px solid #b99b62;border-radius:8px;padding:8px 12px">파일로 받기</button><button type="button" id="cl" style="font:inherit;color:#f3e7cf;background:#2c2118;border:1px solid #6b5536;border-radius:8px;padding:8px 12px">닫기</button></div><p style="color:#b9a888;font-size:13px;margin:0">받기가 안 되면 이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.</p></div>
+<script>
+(()=>{const cs=[...document.querySelectorAll('.card')];cs.forEach((e,i)=>i&&e.remove());const c=cs[0];c.dataset.n='mine';c.style.display='';
+c.querySelector('.roster')?.remove();
+const ph='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 900"><rect width="680" height="900" fill="#1a120d"/><g fill="none" stroke="#6b5536" stroke-width="3"><circle cx="340" cy="330" r="90"/><path d="M170 760q20-230 170-230t170 230"/></g><text x="340" y="840" fill="#b9a888" font-size="34" text-anchor="middle" font-family="serif">아래 「사진 올리기」로 이미지를 넣어요</text></svg>');
+let s=null;try{s=localStorage.getItem('mirrorland-mycard-img')}catch(e){}
+c.querySelector('.art img').src=s||ph;
+const set=(q,v)=>{const e=c.querySelector(q);if(e)e.textContent=v};
+set('.nm h1','이름');set('.nm b','Name');set('.tag','“여기에 대사를 적어요.”');set('.wp b','무기 이름');
+c.querySelectorAll('dd').forEach((e,i)=>e.textContent=['직위','나이','키'][i]||'내용');
+c.querySelectorAll('.kw span').forEach((e,i)=>e.textContent='키워드'+(i+1));
+c.querySelectorAll('.ab b').forEach((e,i)=>e.textContent='이능력 '+(i+1));
+window.FACS=[['#86101e','crimson-heart','CRIMSON HEART','크림슨 하트'],['#1d6a3c','mad-tea-party','MAD TEA PARTY','매드 티파티'],['#1d3c8f','blueveil','BLUEVEIL','블루베일'],['#676b75','silver-fang','SILVER FANG','실버팽']];
+window.setFac=(i,keepTxt)=>{const f=FACS[i];c.style.setProperty('--fc',f[0]);const m='url(ic/'+f[1]+'.svg) center/contain no-repeat',ic=c.querySelector('.fac i');ic.style.webkitMask=m;ic.style.mask=m;if(!keepTxt){set('.fac em',f[2]);set('.fac span',f[3])}try{localStorage.setItem('mirrorland-mycard-fac',i)}catch(e){}};
+let fi=0;try{fi=+(localStorage.getItem('mirrorland-mycard-fac')||0)}catch(e){}setFac(fi,true);set('.fac em',FACS[fi][2]);set('.fac span',FACS[fi][3]);
+
+})();
+</script>
+<script src="html-to-image.js"></script>
+<script>
+(()=>{
+const NAMES={"mine":"내 카드","heart": "하트", "rabbit": "래빗", "hatter": "매드해터", "cheshire": "체셔", "bluemoth": "블루모스", "noel": "노엘", "white": "화이트", "jabberwock": "재버워크"},D={dx:0,dy:0,zs:1,fl:1},ESEL='.nm h1,.nm b,.fac em,.fac span,.tag,dt,dd,.kw span,.ab b,.wp small,.wp b,.paper h4';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const wrap=document.getElementById('stagewrap'),stage=document.getElementById('stage');
+function fit(){const w=Math.min(innerWidth-16,1600),s=w/1600;stage.style.transform='scale('+s+')';wrap.style.width=w+'px';wrap.style.height=900*s+'px'}
+addEventListener('resize',fit);fit();
+function fitVar(el,v,avail){el.style.setProperty(v,1);const w=el.scrollWidth;if(w>avail)el.style.setProperty(v,Math.max(.45,avail/w).toFixed(3))}
+function fitFont(el,avail){el.style.fontSize='';const w=el.scrollWidth;if(w>avail){const f=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(12,f*avail/w).toFixed(1)+'px'}}
+const C=[...document.querySelectorAll('.card')].map(el=>{
+ const n=el.dataset.n,c={n,el,art:el.querySelector('.art'),K:'mirrorland-namecard-'+n,TK:'mirrorland-namecard-'+n+'-text'};
+ c.V=Object.assign({},D,ls.get(c.K)||{});c.TX=ls.get(c.TK)||{};
+ c.tels=[...el.querySelectorAll(ESEL)];c.T0=c.tels.map(e=>e.textContent);
+ c.tels.forEach((e,i)=>{if(c.TX[i]!=null)e.textContent=c.TX[i];e.contentEditable='plaintext-only';if(e.contentEditable!=='plaintext-only')e.contentEditable='true';e.spellcheck=false;
+  e.addEventListener('input',()=>{c.TX[i]=e.textContent;ls.set(c.TK,c.TX);if(e.closest('.nm,.fac'))fitAll();fitCard(c)});
+  e.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();e.blur()}});
+  e.addEventListener('paste',ev=>{ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text/plain').replace(/\s*\n\s*/g,' '))})});
+ el.classList.add('editing');
+ el.querySelectorAll('.roster .th').forEach((t,i)=>t.addEventListener('click',()=>show(i)));
+ c.art.addEventListener('wheel',e=>{e.preventDefault();act(e.deltaY<0?'zin':'zout')},{passive:false});
+ return c});
+function need(c,sel,v){const el=c.el.querySelector(sel);el.style.setProperty(v,1);const W=c.el.querySelector('.paper').clientWidth-124-270;return Math.min(1,W/el.scrollWidth)}
+function fitAll(){const ns=[],fs=[];C.forEach(c=>{const hid=c.el.style.display==='none';if(hid){c.el.style.visibility='hidden';c.el.style.display=''}ns.push(need(c,'.nm','--ns'));fs.push(need(c,'.fac','--fs'));if(hid){c.el.style.display='none';c.el.style.visibility=''}});
+ const a=Math.max(.45,Math.min(...ns)).toFixed(3),b=Math.max(.45,Math.min(...fs)).toFixed(3);C.forEach(c=>{c.el.querySelector('.nm').style.setProperty('--ns',a);c.el.querySelector('.fac').style.setProperty('--fs',b)})}
+function fitCard(c){const el=c.el;if(el.style.display==='none')return;
+ el.querySelectorAll('.paper dd').forEach(e=>fitFont(e,e.clientWidth));el.querySelectorAll('.kw span,.ab b').forEach(e=>fitFont(e,e.clientWidth)); el.querySelectorAll('.tag').forEach(e=>fitFont(e,e.parentElement.clientWidth-124));el.querySelectorAll('.wp b').forEach(e=>fitFont(e,138))}
+function paint(c){for(const k in D)c.art.style.setProperty('--'+k,c.V[k]);ls.set(c.K,c.V);
+ if(c===C[cur])document.getElementById('val').textContent='가로 '+c.V.dx+' · 세로 '+c.V.dy+' · 확대 '+Math.round(c.V.zs*100)+'%'+(c.V.fl<0?' · 좌우 반전':'')}
+let cur=Math.min(C.length-1,Math.max(0,+(ls.get('mirrorland-namecard-cur')||0)));
+function show(i){cur=(i+C.length)%C.length;C.forEach((c,k)=>{c.el.style.display=k===cur?'':'none';c.art.classList.toggle('sel',k===cur)});const c=C[cur];
+ document.getElementById('who').textContent=NAMES[c.n];document.getElementById('pos').textContent=(cur+1)+' / '+C.length;ls.set('mirrorland-namecard-cur',cur);paint(c);fitCard(c);document.getElementById('out').style.display='none'}
+C.forEach(paint);show(cur);fitAll();
+const refit=()=>{fitAll();fitCard(C[cur])};document.fonts&&(document.fonts.ready.then(refit),document.fonts.addEventListener('loadingdone',refit));setTimeout(refit,600);setTimeout(refit,2000);
+let big=false;const st=()=>big?40:12;
+function act(a){const c=C[cur],V=c.V;
+ if(a==='prev')return show(cur-1);if(a==='next')return show(cur+1);
+ if(a==='up')V.dy-=st();if(a==='down')V.dy+=st();if(a==='left')V.dx-=st();if(a==='right')V.dx+=st();
+ if(a==='mid'){V.dx=0;V.dy=0}
+ if(a==='zin')V.zs=Math.min(3,Math.round(V.zs*1.05*1000)/1000);if(a==='zout')V.zs=Math.max(.5,Math.round(V.zs/1.05*1000)/1000);
+ if(a==='flip')V.fl=-V.fl;if(a==='reset')c.V=Object.assign({},D);
+ if(a==='treset'){c.TX={};c.tels.forEach((e,i)=>e.textContent=c.T0[i]);ls.del(c.TK);fitAll();fitCard(c);return}
+ if(a==='step'){big=!big;document.getElementById('stepb').textContent=big?'크게':'보통';return}
+ if(a==='copy'){const o={};C.forEach(x=>{const ch=JSON.stringify(x.V)!==JSON.stringify(D),t=Object.entries(x.TX).filter(([i,v])=>v!==x.T0[i]);if(ch||t.length){o[x.n]=Object.assign({},x.V);if(t.length)o[x.n].text=Object.fromEntries(t.map(([i,v])=>[x.T0[i],v]))}});
+  const s=JSON.stringify(o),out=document.getElementById('out');out.style.display='block';out.value=s||'{}';out.select();try{navigator.clipboard.writeText(s).catch(()=>{})}catch(e){}return}
+ if(a==='png')return save();
+ paint(c)}
+document.getElementById('ed').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.a)act(b.dataset.a)});
+addEventListener('keydown',e=>{const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(m&&!e.target.closest('textarea,[contenteditable]')){e.preventDefault();act(m)}});
+async function toData(u){const bl=await (await fetch(u)).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(bl)})}
+async function fontCSS(el){const txt=[...new Set(el.innerText)].map(c=>c.codePointAt(0));
+ const link=[...document.querySelectorAll('link[rel=stylesheet]')].find(l=>l.href.includes('fonts.googleapis'));
+ const css=await (await fetch(link.href)).text();const out=[];
+ for(const b of css.match(/@font-face\s*{[^}]*}/g)||[]){const m=b.match(/unicode-range:\s*([^;]+);/);let keep=!m;
+  if(m)for(const r of m[1].split(',')){let s=r.trim().replace(/^U\+/i,''),[a,z]=s.split('-');if(a.includes('?')){z=a.replace(/\?/g,'F');a=a.replace(/\?/g,'0')}const lo=parseInt(a,16),hi=parseInt(z||a,16);if(txt.some(c=>c>=lo&&c<=hi)){keep=true;break}}
+  if(!keep)continue;const u=(b.match(/url\(([^)]+)\)/)||[])[1];if(!u)continue;out.push(b.replace(/url\([^)]+\)/,'url('+await toData(u.replace(/["']/g,''))+')'))}
+ return out.join(String.fromCharCode(10))}
+async function save(){const b=document.querySelector('[data-a=png]'),c=C[cur];b.textContent='만드는 중…';c.art.classList.remove('sel');document.activeElement&&document.activeElement.blur();c.el.classList.remove('editing');
+ try{await document.fonts.ready;const fc=await fontCSS(c.el);const url=await htmlToImage.toPng(c.el,{width:1600,height:900,pixelRatio:1,fontEmbedCSS:fc,style:{transform:'none'}});
+  const sh=document.getElementById('shot');sh.querySelector('img').src=url;sh.classList.add('on')}
+ catch(err){alert('PNG 만들기에 실패했어요. "수정값 복사"를 눌러 값을 보내 주세요.')}
+ c.art.classList.add('sel');c.el.classList.add('editing');b.textContent='PNG로 저장'}
+const fs=document.getElementById('facs');try{fs.value=localStorage.getItem('mirrorland-mycard-fac')||'0'}catch(e){}
+fs.addEventListener('change',()=>{setFac(+fs.value);const cc=C[0];cc.tels.forEach((e,i)=>{if(e.matches('.fac em,.fac span')){cc.TX[i]=e.textContent}});ls.set(cc.TK,cc.TX);fitAll();fitCard(cc)});
+document.getElementById('upimg').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas'),k=Math.min(1,1400/Math.max(im.width,im.height));cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);const u=cv.toDataURL('image/jpeg',.9);C[0].art.querySelector('img').src=u;try{localStorage.setItem('mirrorland-mycard-img',u)}catch(x){}C[0].V=Object.assign({},D);paint(C[0])};im.src=r.result};r.readAsDataURL(f);e.target.value=''});
+
+const CK='mirrorland-mycard-colors',card=C[0].el,hex=v=>{v=v.trim();if(v.startsWith('#'))return v.length===4?'#'+[...v.slice(1)].map(x=>x+x).join(''):v;const m=v.match(/\d+/g);return m?'#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join(''):'#000000'};
+let CL={};try{CL=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){}CL.bg='#000000';delete CL.gold;
+const applyC=()=>{for(const k in CL)card.style.setProperty('--'+k,CL[k]);const cs=getComputedStyle(card);cfc.value=hex(cs.getPropertyValue('--fc'));cgd.value=hex(cs.getPropertyValue('--gold'));cbg.value=hex(CL.bg||cs.getPropertyValue('--fc'));try{localStorage.setItem(CK,JSON.stringify(CL))}catch(e){}};
+const cfc=document.getElementById('cfc'),cbg=document.getElementById('cbg'),cgd=document.getElementById('cgd');
+cfc.addEventListener('input',()=>{CL.fc=cfc.value;applyC()});cbg.addEventListener('input',()=>{CL.bg=cbg.value;applyC()});cgd.addEventListener('input',()=>{CL.gold=cgd.value;applyC()});
+function autoBg(){const im=C[0].art.querySelector('img');if(!im.src.startsWith('data:image/jpeg'))return;const go=()=>{const cv=document.createElement('canvas');cv.width=cv.height=48;const x=cv.getContext('2d');x.drawImage(im,0,0,48,48);const d=x.getImageData(0,0,48,48).data;let r=0,g=0,b=0,w=0;for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]),s=mx?(mx-mn)/mx:0,ww=s*s*(mx/255)+.002;r+=d[i]*ww;g+=d[i+1]*ww;b+=d[i+2]*ww;w+=ww}
+ CL.bg='#'+[r,g,b].map(v=>Math.round(v/w).toString(16).padStart(2,'0')).join('');applyC()};im.complete?go():im.onload=go}
+
+
+fs.addEventListener('change',()=>{delete CL.fc;card.style.removeProperty('--fc');setFac(+fs.value);applyC()});
+applyC();
+
+const WL=[['w-white','장검'],['w-noel','검'],['x-dagger','단검'],['x-spear','창'],['w-jabberwock','도끼'],['x-hammer','해머'],['x-mallet','망치'],['w-heart','채찍'],['w-rabbit','사슬'],['w-cheshire','발톱'],['x-fan','부채'],['w-hatter','지팡이 총'],['x-pistol','권총'],['x-crossbow','석궁'],['x-bomb','폭탄'],['w-bluemoth','랜턴'],['x-shield','방패']];
+const wpk=document.getElementById('wpick'),wi=card.querySelector('.wp i');let WSEL='w-white';try{WSEL=localStorage.getItem('mirrorland-mycard-weapon')||WSEL}catch(e){}
+const setW=k=>{WSEL=k;const m='url(ic/'+k+'.svg) center/contain no-repeat';wi.style.webkitMask=m;wi.style.mask=m;const wc=document.getElementById('wcur');wc.style.webkitMask=m;wc.style.mask=m;[...wpk.querySelectorAll('button')].forEach(b=>{const on=b.dataset.w===k;b.style.outline=on?'2px solid #e2c88e':'none';b.setAttribute('aria-pressed',on)});try{localStorage.setItem('mirrorland-mycard-weapon',k)}catch(e){}};
+const wg=document.getElementById('wgrid'),wt=document.getElementById('wtog');
+WL.forEach(([k,n],ix)=>{const b=document.createElement('button');b.type='button';b.dataset.w=k;b.title=n;b.setAttribute('aria-label',n);b.style.cssText='width:58px;height:66px;padding:4px 2px;display:grid;justify-items:center;gap:2px;background:#2c2118;border:1px solid #6b5536;border-radius:8px;cursor:pointer;color:#cdbb98;font-size:11px';b.innerHTML='<i style="width:34px;height:34px;background:#e8dcc4;-webkit-mask:url(ic/'+k+'.svg) center/contain no-repeat;mask:url(ic/'+k+'.svg) center/contain no-repeat"></i><span>'+n+'</span>';b.style.opacity=0;b.style.transform='translateY(-8px)';b.style.transition='opacity .25s '+(ix*.03)+'s, transform .25s '+(ix*.03)+'s';b.addEventListener('click',()=>{setW(k);tog(false)});wg.appendChild(b)});
+const tog=o=>{wt.setAttribute('aria-expanded',o);wg.style.maxHeight=o?wg.scrollHeight+'px':'0';document.getElementById('warr').style.transform=o?'rotate(180deg)':'';[...wg.children].forEach(b=>{b.style.opacity=o?1:0;b.style.transform=o?'none':'translateY(-8px)'})};
+wt.addEventListener('click',()=>tog(wt.getAttribute('aria-expanded')!=='true'));
+setW(WSEL);
+let DL=null;(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){}if(DL)document.getElementById('dl').style.display='inline-block'})();
+document.getElementById('dl').addEventListener('click',async()=>{const b=document.getElementById('dl');try{const blob=await (await fetch(document.querySelector('#shot img').src)).blob();await DL.save({filename:'mirrorland-namecard.png',data:blob});b.textContent='저장했어요'}catch(e){b.textContent='저장 안 됨 · 길게 눌러 저장'}setTimeout(()=>b.textContent='파일로 받기',2500)});
+document.getElementById('cl').addEventListener('click',()=>document.getElementById('shot').classList.remove('on'));
+})();
+</script></body></html>
